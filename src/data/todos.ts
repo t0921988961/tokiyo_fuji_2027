@@ -124,9 +124,9 @@ export const bookings: Todo[] = [
     done: false,
   },
   {
-    tag: '約 2/24 前',
+    tag: '2/20 前',
     title: '包車尾款 NT$27,000',
-    note: '轉帳。截止日以車行通知為準',
+    note: '轉帳。確認單寫出發前 7 天付清，2/20 是週六，最好 2/19 前轉',
     done: false,
   },
   {

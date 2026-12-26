@@ -18,6 +18,7 @@ npm run dev
 | 某一天的時間、說明、備案                 | `src/data/days/day1.ts` 到 `day8.ts` |
 | 待辦（完成就把 `done` 改成 `true`）      | `src/data/todos.ts`                  |
 | 包車費用                                 | `src/data/charter.ts`                |
+| 包車收據圖片（先遮住姓名和手機再放）     | `public/images/`                     |
 | 塞車預估                                 | `src/data/traffic.ts`                |
 | 航班、住宿、現金、行李、退稅等，以及分類 | `src/data/info.ts`                   |
 | PDF 清單、資料來源                       | `src/data/documents.ts`              |

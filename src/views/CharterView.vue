@@ -6,6 +6,7 @@ import {
   excluded,
   included,
   payments,
+  receipt,
   riderGroups,
   totalPrice,
   vehicle,
@@ -59,6 +60,20 @@ const money = (amount: number) => `$${Math.round(amount).toLocaleString('en-US')
             <span class="row__note">{{ payment.note }}</span>
           </li>
         </ul>
+
+        <h2 class="page__heading">訂金確認單</h2>
+        <a :href="receipt.src" target="_blank" rel="noopener" class="card receipt">
+          <img
+            :src="receipt.src"
+            :width="receipt.width"
+            :height="receipt.height"
+            alt="大豐旅行社團費確認單"
+            loading="lazy"
+            class="receipt__image"
+          />
+          <span class="receipt__open">點圖看大圖</span>
+          <span class="receipt__note">{{ receipt.note }}</span>
+        </a>
 
         <h2 class="page__heading">車輛和司機</h2>
         <ul class="card">
@@ -141,6 +156,29 @@ const money = (amount: number) => `$${Math.round(amount).toLocaleString('en-US')
 
 .row__note {
   grid-column: 1 / -1;
+  color: var(--color-muted);
+}
+
+.receipt {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-4);
+  text-decoration: none;
+}
+
+.receipt__image {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--color-line);
+}
+
+.receipt__open {
+  color: var(--color-link);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.receipt__note {
   color: var(--color-muted);
 }
 </style>
