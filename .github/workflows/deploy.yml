@@ -15,11 +15,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -33,5 +30,27 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
-      - id: deployment
+
+  # GitHub 偶爾讀不到剛上傳的檔案，發布會失敗，所以分成兩個工作並重試兩次
+  # https://github.com/actions/deploy-pages/issues/451
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.first.outputs.page_url || steps.second.outputs.page_url || steps.third.outputs.page_url }}
+    steps:
+      - id: first
+        uses: actions/deploy-pages@v5
+        continue-on-error: true
+      - if: steps.first.outcome == 'failure'
+        run: sleep 20
+      - id: second
+        if: steps.first.outcome == 'failure'
+        uses: actions/deploy-pages@v5
+        continue-on-error: true
+      - if: steps.second.outcome == 'failure'
+        run: sleep 60
+      - id: third
+        if: steps.second.outcome == 'failure'
         uses: actions/deploy-pages@v5
