@@ -35,8 +35,19 @@ export const infoSections: (Section & { group: InfoGroupId })[] = [
       {
         type: 'items',
         items: [
-          { title: '去程 2/27（六）BR192', meta: '07:15 → 11:00', note: '台北松山 → 東京羽田' },
-          { title: '回程 3/06（六）BR191', meta: '12:15 → 15:05', note: '東京羽田 → 台北松山' },
+          {
+            title: '去程 2/27（六）BR192',
+            meta: '07:15 → 11:00',
+            note: '松山第 1 航廈 → 羽田第 3 航廈。飛 2 小時 45 分',
+          },
+          {
+            title: '回程 3/06（六）BR191',
+            meta: '12:15 → 15:05',
+            note: '羽田第 3 航廈 → 松山第 1 航廈。飛 3 小時 50 分',
+          },
+          { title: '機型和艙等', note: '長榮航空，波音 787-10，經濟艙（經典）' },
+          { place: 'songshanT1' },
+          { place: 'hanedaT3' },
         ],
       },
     ],

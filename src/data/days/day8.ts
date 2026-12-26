@@ -4,7 +4,8 @@ export const day8: DayPlan = {
   day: 8,
   alerts: [
     '09:00 退房，7 人要叫 2 台計程車',
-    '先退稅再託運行李，12:15 起飛',
+    '先退稅再託運行李',
+    '12:15 從羽田第 3 航廈起飛',
     '新鮮水果上飛機前吃完',
   ],
   stops: [
@@ -36,7 +37,12 @@ export const day8: DayPlan = {
       cost: '展望台免費',
     },
     { id: 'security', time: '11:00', title: '安檢、出境', summary: '進去後還有免稅店和 UNIQLO' },
-    { id: 'flight', time: '12:15', title: '羽田 → 台北松山', summary: '長榮 BR191，15:05 到' },
+    {
+      id: 'flight',
+      time: '12:15',
+      title: '羽田 → 台北松山',
+      summary: '長榮 BR191，15:05 到第 1 航廈',
+    },
   ],
   notes: [
     {

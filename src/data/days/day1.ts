@@ -6,11 +6,34 @@ export const day1: DayPlan = {
     place: 'newCentury',
     note: '15:00 起可入住，住 2 晚，附晚餐。超過 18:00 才到要先打電話',
   },
-  alerts: ['07:15 起飛', '長崎公園末班車 18:31', '新鮮水果不能帶回台灣，買了要在日本吃完'],
+  alerts: [
+    '07:15 從松山第 1 航廈起飛',
+    '長崎公園末班車 18:31',
+    '新鮮水果不能帶回台灣，買了要在日本吃完',
+  ],
   stops: [
-    { id: 'to-airport', time: '03:00', title: '出發去松山機場', summary: '計程車，兩台各自出發' },
-    { id: 'self-check-in', time: '04:00', title: '自助報到', summary: '04:00－05:00' },
-    { id: 'flight', time: '07:15', title: '松山 → 東京羽田', summary: '長榮 BR192，11:00 到' },
+    {
+      id: 'to-airport',
+      time: '03:00',
+      title: '出發去松山機場第 1 航廈',
+      summary: '計程車，兩台各自出發',
+      place: 'songshanT1',
+      pending: '機場 05:00 才開門，要不要晚點出發',
+    },
+    {
+      id: 'self-check-in',
+      time: '04:00',
+      title: '自助報到',
+      summary: '機場 05:00 開門，太早到要在外面等',
+      deadline: '06:35 停止報到',
+      details: ['長榮櫃檯通常起飛前 2 小時開，約 05:15', '也可以起飛前 48 小時內先在網路報到'],
+    },
+    {
+      id: 'flight',
+      time: '07:15',
+      title: '松山 → 東京羽田',
+      summary: '長榮 BR192，11:00 到第 3 航廈',
+    },
     {
       id: 'arrival',
       time: '11:00',
@@ -214,6 +237,7 @@ export const day1: DayPlan = {
     forecastFrom: '2/20',
   },
   sources: [
+    { label: '松山機場開放時間', url: 'https://www.tsa.gov.tw/' },
     { label: 'Airport Garden 店家', url: 'https://www.shopping-sumitomo-rd.com/haneda/shop_list' },
     { label: '鳥開総本家', url: 'https://www.hotpepper.jp/strJ003984146/' },
     { label: '花山うどん', url: 'https://www.hanayamaudon.co.jp/haneda/' },

@@ -59,6 +59,7 @@ export const places = {
   lalaport: { name: 'LaLaport 豐洲', mapUrl: share('Z3w39q2wT3cfzjzZ6') },
   senkyaku: { name: '豐洲 千客万来', mapUrl: cid('13148075327762808875') },
   toyosuPark: { name: '豐洲公園', mapUrl: cid('13373964645503373571') },
+  songshanT1: { name: '松山機場第 1 航廈', mapUrl: cid('7087306511040395753') },
   hanedaT3: { name: '羽田機場第 3 航廈', mapUrl: cid('8215175827991883231') },
   edoKoji: { name: '江戶小路', mapUrl: cid('17073326396303287772') },
   hanedaDeck: { name: '羽田機場展望台', mapUrl: cid('2781719827949911072') },
