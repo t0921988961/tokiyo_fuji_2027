@@ -1,11 +1,13 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import DocumentList from '@/components/DocumentList.vue'
 import FoldSection from '@/components/FoldSection.vue'
 import LinkList from '@/components/LinkList.vue'
 import SectionFold from '@/components/SectionFold.vue'
 import TrafficList from '@/components/TrafficList.vue'
 import { useMediaQuery } from '@/composables/useMediaQuery'
 import { dayPlans, daySummaries } from '@/data/days'
+import { documents } from '@/data/documents'
 import { infoSections, infoSources, weatherAdvice } from '@/data/info'
 import { trafficLegs } from '@/data/traffic'
 
@@ -74,6 +76,12 @@ const trafficDays = computed(() =>
             <h3 class="traffic__date">{{ day.label }}（{{ day.weekday }}）</h3>
             <TrafficList :legs="day.legs" />
           </section>
+        </FoldSection>
+        <FoldSection title="原始 PDF 下載" hint="3 份，下載後沒網路也能看" :open="isDesktop">
+          <p class="caution">
+            PDF 是建立當天的版本，之後的更新只改網頁。兩邊不一樣時，以網頁為準。
+          </p>
+          <DocumentList :items="documents" />
         </FoldSection>
       </div>
       <div class="folds">
