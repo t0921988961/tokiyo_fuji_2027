@@ -4,7 +4,10 @@ const park = 'https://www.fujisafari.co.jp/'
 
 export const day5: DayPlan = {
   day: 5,
-  hotel: { place: 'maihamaView', note: '舊名東京灣舞濱酒店' },
+  hotel: {
+    place: 'maihamaView',
+    note: '樂天訂單寫「舞濱 HULIC 景觀飯店」，是同一間。舊名東京灣舞濱酒店',
+  },
   alerts: [
     '10:00 才開門，最晚 15:30 入園',
     '搭「叢林巴士」，不要買成「超級叢林巴士」',
@@ -249,6 +252,10 @@ export const day5: DayPlan = {
     forecastFrom: '2/24',
   },
   sources: [
+    {
+      label: '舞濱飯店早餐',
+      url: 'https://www.viewhotels.co.jp/maihama/restaurant/breakfast/',
+    },
     { label: '入園時間與規定', url: `${park}schedule/` },
     { label: '當日時刻表', url: `${park}schedule/today/` },
     { label: '新手指南', url: `${park}manual/beginner/` },

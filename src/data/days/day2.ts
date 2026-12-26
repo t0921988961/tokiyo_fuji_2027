@@ -10,7 +10,7 @@ export const day2: DayPlan = {
       time: '早餐',
       title: '飯店早餐',
       summary: '大人有附。吃完走到 13 號站等 09:37 的巴士',
-      details: ['小孩的早餐沒有包含，入住時問櫃檯怎麼加'],
+      details: ['飯店信裡沒寫到小孩的早餐，入住時再問一次櫃檯'],
     },
     {
       id: 'ropeway',
@@ -90,7 +90,7 @@ export const day2: DayPlan = {
       id: 'dinner',
       time: '晚餐',
       title: '飯店晚餐',
-      summary: '饃饃（麵食）1 份、富士山禦膳 1 份、釜飯 1 份（給孩子）',
+      summary: '餺飥（麵食）1 份、富士山套餐 1 份、釜飯 1 份（給孩子）',
       deadline: '最晚 19:30 開始用餐',
     },
   ],
