@@ -1,5 +1,8 @@
 <script setup lang="ts">
 import SiteNav from '@/components/SiteNav.vue'
+import { buildTime, useSiteUpdate } from '@/composables/useSiteUpdate'
+
+const { newVersion, update } = useSiteUpdate()
 </script>
 
 <template>
@@ -12,7 +15,13 @@ import SiteNav from '@/components/SiteNav.vue'
   </header>
   <main class="main">
     <RouterView />
+    <footer class="footer">網站更新於 {{ buildTime.slice(0, 16) }}（台灣時間）</footer>
   </main>
+  <div class="update" role="status">
+    <button v-if="newVersion" type="button" class="update__button" @click="update">
+      網站有更新，按這裡看新版
+    </button>
+  </div>
 </template>
 
 <style scoped>
@@ -58,7 +67,36 @@ import SiteNav from '@/components/SiteNav.vue'
   padding: 0 var(--space-4) calc(var(--nav-height) + env(safe-area-inset-bottom) + var(--space-5));
 }
 
+.footer {
+  margin-top: var(--space-6);
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+  text-align: center;
+}
+
+.update__button {
+  position: fixed;
+  z-index: 30;
+  right: var(--space-4);
+  bottom: calc(var(--nav-height) + env(safe-area-inset-bottom) + var(--space-3));
+  left: var(--space-4);
+  max-width: 400px;
+  min-height: 48px;
+  margin: 0 auto;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--color-link);
+  box-shadow: 0 4px 16px rgb(23 50 77 / 30%);
+  color: var(--color-on-navy);
+  font-weight: 600;
+  cursor: pointer;
+}
+
 @media (min-width: 768px) {
+  .update__button {
+    bottom: var(--space-5);
+  }
+
   .header__overview {
     display: none;
   }

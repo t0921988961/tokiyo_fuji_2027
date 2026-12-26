@@ -55,6 +55,8 @@ npm run build
 1. `.githooks/post-commit` 把 commit 上傳到 GitHub。
 2. `.github/workflows/deploy.yml` 檢查並更新 GitHub Pages，約 1 分鐘。檢查沒過就不會更新，網站維持舊版。
 
+使用者打開或切回網站時，有新版會自動載入；正在看的時候會跳出提示。每頁最下面有更新時間。做法在 `src/composables/useSiteUpdate.ts`。
+
 commit 後會直接公開，所以 commit 前先跑「上線前檢查」。還不想公開的改動，先放在其他分支。
 
 重新 clone 後，要執行一次才會自動上傳：

@@ -181,7 +181,7 @@ function jumpTo(id: string) {
 
 .shortcuts {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(78px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(72px, 1fr));
   gap: var(--space-2);
   margin-top: var(--space-4);
 }
