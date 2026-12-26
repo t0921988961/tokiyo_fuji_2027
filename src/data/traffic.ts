@@ -8,6 +8,7 @@ export const trafficLegs: TrafficLeg[] = [
     depart: '13:00',
     duration: '1 小時 50 分－2 小時 50 分',
     level: 'slow',
+    mayAddHour: true,
     note: '12:00 出發更塞，所以先在羽田吃午餐',
   },
   {
@@ -92,6 +93,7 @@ export const trafficLegs: TrafficLeg[] = [
     depart: '14:30',
     duration: '2 小時－3 小時 20 分',
     level: 'slow',
+    mayAddHour: true,
     note: '照這個走，17:50 前到',
   },
   {

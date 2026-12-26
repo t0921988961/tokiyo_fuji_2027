@@ -40,7 +40,7 @@ const sideSections = computed(() => sectionsIn('side'))
         <FoldSection
           v-if="group === 'road'"
           title="路上塞不塞"
-          hint="最會塞的是 2/27 去河口湖、3/03 去舞濱"
+          hint="2/27 去河口湖、3/03 去舞濱可能多花 1 小時"
           open
         >
           <TrafficOverview />

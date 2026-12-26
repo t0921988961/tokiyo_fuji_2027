@@ -111,5 +111,7 @@ export interface TrafficLeg {
   depart: string
   duration: string
   level: TrafficLevel
+  /** 塞車時可能多花 1 小時 */
+  mayAddHour?: boolean
   note?: string
 }

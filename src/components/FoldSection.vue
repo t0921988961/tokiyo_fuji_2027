@@ -61,7 +61,7 @@ defineProps<{ title: string; hint?: string; open?: boolean }>()
   color: var(--color-link);
 }
 
-.fold[open] .fold__chevron {
+.fold[open] > .fold__summary .fold__chevron {
   transform: rotate(180deg);
 }
 
