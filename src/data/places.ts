@@ -62,6 +62,13 @@ export const places = {
   hanedaT3: { name: '羽田機場第 3 航廈', mapUrl: cid('8215175827991883231') },
   edoKoji: { name: '江戶小路', mapUrl: cid('17073326396303287772') },
   hanedaDeck: { name: '羽田機場展望台', mapUrl: cid('2781719827949911072') },
+  ikiikiHiroba: { name: '活き活き広場 展望台', mapUrl: share('HFp5vtfGU6NwCczM6') },
+  yagisakiPark: { name: '八木崎公園', mapUrl: cid('10368567428324504597') },
+  nagomi: { name: 'Nagomi 和み（壽喜燒）', mapUrl: share('FHr4z5GT2A8WVh1GA') },
+  toilets: {
+    name: '找附近的廁所',
+    mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E3%83%88%E3%82%A4%E3%83%AC',
+  },
 } as const satisfies Record<string, { name: string; mapUrl: string }>
 
 export type PlaceId = keyof typeof places

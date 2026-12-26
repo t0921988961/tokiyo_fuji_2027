@@ -65,7 +65,7 @@ export const trafficLegs: TrafficLeg[] = [
     note: '最多慢 10 分',
   },
   { day: 3, route: '世界遺產中心 → 民宿', depart: '16:30', duration: '6－9 分', level: 'smooth' },
-  { day: 4, route: '民宿 → 北口本宮', depart: '09:00', duration: '5－6 分', level: 'smooth' },
+  { day: 4, route: '民宿 → 北口本宮', depart: '08:30', duration: '5－7 分', level: 'smooth' },
   { day: 4, route: '北口本宮 → 新屋山神社', depart: '09:50', duration: '5 分', level: 'smooth' },
   { day: 4, route: '新屋山神社 → UNIQLO', depart: '10:10', duration: '5－7 分', level: 'smooth' },
   {

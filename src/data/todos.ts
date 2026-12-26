@@ -23,7 +23,7 @@ export const questions: Todo[] = [
   },
   {
     tag: '車行',
-    title: '3/02 能 09:00 出發嗎？',
+    title: '3/02 能 08:30 出發嗎？',
     note: '可用 10 小時，最早 08:00、最晚到 22:00',
     done: false,
   },

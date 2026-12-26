@@ -225,6 +225,25 @@ export const infoSections: (Section & { group: InfoGroupId })[] = [
     ],
   },
   {
+    id: 'toilets',
+    group: 'prep',
+    title: '找廁所',
+    hint: '用 Google 地圖找附近的廁所',
+    area: 'side',
+    blocks: [
+      {
+        type: 'items',
+        items: [
+          {
+            place: 'toilets',
+            note: '按「地圖」會搜尋「トイレ」（廁所）。要允許 Google 地圖使用你的位置',
+          },
+          { title: '找不到時', note: '搜尋 FamilyMart 或 7-Eleven，進去先問店員能不能借' },
+        ],
+      },
+    ],
+  },
+  {
     id: 'kid',
     group: 'prep',
     title: '出發前先量小孩',

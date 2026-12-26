@@ -4,20 +4,20 @@ import { dinnerNearMegu } from './shared'
 export const day4: DayPlan = {
   day: 4,
   hotel: { place: 'meguFuji', note: '第 2 晚，沒有附晚餐' },
-  alerts: ['河馬船先訂 14:30，最後一班 15:15', '強風或下雪時船會停'],
+  alerts: ['08:30 出發，要先跟車行確認', '河馬船先訂 14:30，最後一班 15:15', '強風或下雪時船會停'],
   stops: [
     {
       id: 'depart',
-      time: '09:00',
+      time: '08:30',
       title: '從 Megu Fuji Plus+ 出發',
-      summary: '包車 10 小時，最早 08:00',
-      pending: '跟車行確認 09:00 出發',
+      summary: '包車 10 小時，從 08:30 算到 18:30',
+      pending: '跟車行確認 08:30 出發',
     },
     {
       id: 'kitaguchi',
-      time: '09:05',
+      time: '08:35',
       title: '北口本宮富士淺間神社',
-      summary: '大杉木參道很有氣勢，停留約 40 分鐘',
+      summary: '大杉木參道很有氣勢，停留約 70 分鐘',
       place: 'kitaguchiHongu',
       kid: { level: 'ok', label: '可以' },
       cost: '免費',
@@ -220,6 +220,10 @@ export const day4: DayPlan = {
         {
           type: 'items',
           items: [
+            {
+              place: 'nagomi',
+              note: '湖邊的壽喜燒、涮涮鍋，可以代替小作當午餐，離小作開車 4 分鐘。11:00－15:30，最後點餐 14:30。午餐約 1,749－2,970 日圓，可刷卡。要先預約，順便問 3/02 有沒有開：0555-28-4151',
+            },
             {
               place: 'michinoeki',
               note: '2026/12/19 新棟剛開幕，有看富士山的露台、湧泉和土產區，食堂吃得到吉田烏龍麵',
