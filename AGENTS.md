@@ -36,7 +36,7 @@ PDF 是最初的版本，不修改。和網頁不一樣時，以網頁為準。
 | 現金總額或任一項 | `info.ts` 的 `cash-amount`（摘要、標題、說明、兩個合計、「分兩次換」）和 `pack`；`OverviewView.vue` 的「現金」 |
 | 班機時間         | `info.ts` 的 `flights`；`day1.ts` 或 `day8.ts` 整天的時間                                                      |
 | 換飯店           | `hotels.ts`、`places.ts`、`traffic.ts`；`day5.ts` 到 `day8.ts` 的接駁車、計程車、附近便利商店                  |
-| 末班車、營業時間 | 當天的 `alerts` 和 `deadline`、`traffic.ts`、`info.ts` 的 `times`、`todos.ts`                                  |
+| 末班車、營業時間 | 當天的 `alerts` 和 `deadline`、`traffic.ts`、`info.ts` 的 `times` 和 `may-close`、`todos.ts`                   |
 | 包車金額或付款日 | `charter.ts`、`todos.ts` 的尾款。每人費用會自動算                                                              |
 | 同行人數         | `charter.ts`、`day5.ts` 門票、`day8.ts` 計程車、`todos.ts` 門票和訂位                                          |
 | 訂好一項         | `todos.ts` 的 `done`、當天那一站的 `pending`。總覽的「訂票」會自動換下一項                                     |
@@ -71,6 +71,7 @@ PDF 是最初的版本，不修改。和網頁不一樣時，以網頁為準。
 - 長榮這張票可以託運幾件。
 - Megu Fuji Plus+ 怎麼入住。使用者記得是自助入住、給密碼，還在找信。訂房信寫 6 位大人，沒有寫小孩。密碼不能放進網站或 repo。
 - 新世紀飯店小孩的早餐。使用者說已加好，但飯店 9/05 的確認信只有晚餐和棉被。
+- 3/02 三ツ星和 3/05 LaLaport 當天有沒有開。清單在 `info.ts` 的 `may-close`，確認一間就刪一間，當天的 `pending` 和 `todos.ts` 一起改。
 - 另外 2 位大人在新世紀和舞濱的訂房。網頁的早晚餐只看過 2 大 1 小的訂房信。
 
 使用者確認後，把那一行刪掉。

@@ -251,6 +251,27 @@ export const infoSections: (Section & { group: InfoGroupId })[] = [
     ],
   },
   {
+    id: 'may-close',
+    group: 'prep',
+    title: '可能沒開的店',
+    hint: '其他主要行程，去的時間都有開',
+    area: 'side',
+    openOnDesktop: true,
+    blocks: [
+      {
+        type: 'items',
+        hint: '2026/12/26 查。出發前一週再看一次',
+        items: [
+          { title: '2/28 Lake Bake', note: '週日照常開，但會臨時休息。當天先打 0555-76-7585' },
+          { title: '3/01 本町茶茶', note: '餐車，當天早上看店家 IG 限時動態' },
+          { title: '3/02 河馬船', note: '官網掛「緊急維修中」，訂票前再查。強風或下雪也會停' },
+          { title: '3/02 三ツ星', note: '每月可能休一天，日期不固定。訂位時先問' },
+          { title: '3/05 LaLaport 豐洲', note: '年度休館日還沒公布，2 月再查' },
+        ],
+      },
+    ],
+  },
+  {
     id: 'times',
     group: 'prep',
     title: '容易記錯的時間',

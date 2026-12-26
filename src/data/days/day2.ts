@@ -26,7 +26,7 @@ export const day2: DayPlan = {
       details: [
         '在纜車站買「纜車＋遊湖船」套票 1,700 日圓，比分開買省 500',
         '每位大人可免費帶 1 名未上小學的小孩',
-        '9:00 開始，2/28 還是冬季時間',
+        '沒有固定公休。冬季開始時間，各網站寫 9:00 或 9:30，照這個時間到都有開',
         '風大時會停',
       ],
       links: [{ label: '纜車介紹', url: 'https://www.gltjp.com/zh-hant/directory/item/12120/' }],
@@ -40,7 +40,7 @@ export const day2: DayPlan = {
       kid: { level: 'ok', label: '可以，免費' },
       cost: '大人 1,000 日圓',
       travel: { text: '從纜車站走路就到' },
-      details: ['營業 9:30－16:00', '有買套票就不用再買', '風大時會停'],
+      details: ['營業 9:30－16:00，2/28 不是公休日', '有買套票就不用再買', '風大時會停'],
       links: [{ label: '搭乘心得', url: 'https://www.threads.com/@god06011/post/Dbj0BtUnYWQ' }],
     },
     {
@@ -53,7 +53,7 @@ export const day2: DayPlan = {
       cost: '每人約 1,000－2,000 日圓',
       payment: 'cash',
       travel: { text: '11:30 起搭 Red Line 巴士約 15 分鐘，9 號站上車、15 號站下車' },
-      details: ['週日 11:00－20:00', '先跟店家要小碗'],
+      details: ['11:00 開，沒有固定公休。麵賣完會提早關，電話 0555-76-7011', '先跟店家要小碗'],
     },
     {
       id: 'lake-bake',
@@ -65,7 +65,10 @@ export const day2: DayPlan = {
       cost: '每人 1,000 日圓以內',
       payment: 'prepare',
       travel: { text: 'Red Line 巴士，15 號站上車、20 號站下車。下午容易塞', warn: true },
-      details: ['營業 10:00－16:00，週三、週四休息'],
+      details: [
+        '16:00 前到。週三、第 2 和第 4 個週四公休，週日有開',
+        '賣完會提早關，有人週日去遇到臨時休息。當天先打 0555-76-7585',
+      ],
     },
     {
       id: 'oishi',
@@ -144,7 +147,7 @@ export const day2: DayPlan = {
             { place: 'ubuyagasaki', note: '早餐前從飯店散步去，拍湖面倒映的富士山' },
             {
               place: 'naturalLiving',
-              note: '就在大石公園裡，有 12 種霜淇淋，也賣果醬和土產。2 月營業時間還沒公布',
+              note: '就在大石公園裡，有 12 種霜淇淋，也賣果醬和土產。每天開，2 月商店 9:00－17:15，霜淇淋到 16:15',
             },
           ],
         },
@@ -182,6 +185,8 @@ export const day2: DayPlan = {
     { label: '纜車票價', url: 'https://www.mtfujiropeway.jp/guide/' },
     { label: '遊湖船', url: 'https://www.fujigokokisen.jp/' },
     { label: '巴士時刻表', url: 'https://bus.fujikyu.co.jp/fujitour/kawaguchiko/' },
+    { label: 'Lake Bake', url: 'http://lakebake.com/shop.html' },
+    { label: '自然生活館', url: 'https://www.fkchannel.jp/facility-03' },
     { label: '伴手禮', url: 'https://www.fuji-net.co.jp/report/cat-tourism-event/4652/' },
     { label: '音樂與森林美術館', url: 'https://kawaguchikomusicforest.jp/' },
     { label: '氣象廳', url: 'https://www.data.jma.go.jp/stats/etrn/index.php' },

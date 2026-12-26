@@ -50,7 +50,7 @@ export const day1: DayPlan = {
       payment: 'card',
       deadline: '12:20 還沒出關就改買 Lawson',
       travel: { text: '從第 3 航廈走路約 4 分鐘' },
-      details: ['有沙發座。週六 9:00－23:00', '吃到 12:45，再去 Lawson 和上廁所'],
+      details: ['有沙發座。週六 9:00－22:30，最後點餐 21:30', '吃到 12:45，再去 Lawson 和上廁所'],
     },
     {
       id: 'lawson',
@@ -154,7 +154,7 @@ export const day1: DayPlan = {
             },
             {
               place: 'gardenBenikin',
-              note: '2 樓。草莓等水果糖葫蘆，小孩會喜歡。竹籤尖，不要在車上吃',
+              note: '2 樓，10:00－22:00。草莓等水果糖葫蘆，小孩會喜歡。竹籤尖，不要在車上吃',
             },
           ],
         },

@@ -25,7 +25,7 @@ export const day6: DayPlan = {
       id: 'security',
       time: '08:15',
       title: '排安檢',
-      summary: '9:00 開園。帶小摺凳或坐墊，小孩等得比較舒服',
+      summary: '3/04 開 9:00－21:00。帶小摺凳或坐墊，小孩等得比較舒服',
       links: [{ label: '迪士尼攻略', url: 'https://bobbytravel.tw/tokyo-disneyland/' }],
     },
     {
@@ -56,7 +56,7 @@ export const day6: DayPlan = {
       title: '麥當勞 IKSPIARI 店',
       summary: '午晚餐可吃，看當時兒童餐的玩具',
       place: 'mcdonalds',
-      details: ['在舞濱站旁的商場裡，不在園區內'],
+      details: ['在舞濱站旁的商場裡，不在園區內', '約 8:00－22:00'],
     },
     {
       id: 'night',
@@ -243,7 +243,7 @@ export const day6: DayPlan = {
           type: 'items',
           items: [
             { title: 'Camera Center 拍照區', note: '米妮活動期間才有的拍照布置，在入口的世界市集' },
-            { place: 'ikspiari', note: '舞濱站旁的商場' },
+            { place: 'ikspiari', note: '舞濱站旁的商場，10:00－22:30' },
           ],
         },
       ],
@@ -259,6 +259,10 @@ export const day6: DayPlan = {
     forecastFrom: '2/25',
   },
   sources: [
+    {
+      label: '3/04 開園時間',
+      url: 'https://www.tokyodisneyresort.jp/tdl/daily/calendar/20270304/',
+    },
     { label: '設施與等候時間', url: `${disney}tdl/attraction.html` },
     { label: '遊行與煙火', url: `${disney}tdl/show.html` },
     { label: '票券', url: `${disney}ticket/index.html` },

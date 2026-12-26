@@ -59,8 +59,8 @@ export const questions: Todo[] = [
   },
   {
     tag: '餐廳',
-    title: '3/02 三ツ星有 7 人的禁菸座位嗎？',
-    note: '電話 0555-72-8825。沒有就改去藍屋',
+    title: '3/02 三ツ星有開嗎？有 7 人的禁菸座位嗎？',
+    note: '電話 0555-72-8825。每月可能休一天，日期不固定。不行就改去藍屋',
     done: false,
   },
   {
@@ -129,9 +129,16 @@ export const bookings: Todo[] = [
     done: false,
   },
   {
+    tag: '2 月中',
+    title: '看 3/05 LaLaport 有沒有休館',
+    note: '商場的年度休館日還沒公布',
+    link: { label: '營業時間', url: 'https://mitsui-shopping-park.com/lalaport/toyosu/hour/' },
+    done: false,
+  },
+  {
     tag: '出發前一週',
     title: '再看一次營業時間、天氣',
-    note: '巴士末班 18:31、18:27 也要再對新時刻表',
+    note: '先看「實用資訊」的「可能沒開的店」。巴士末班 18:31、18:27 也要再對新時刻表',
     link: { label: '新時刻表', url: 'https://bus.fujikyu.co.jp/fujitour/' },
     done: false,
   },

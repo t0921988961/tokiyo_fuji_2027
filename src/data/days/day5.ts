@@ -100,7 +100,7 @@ export const day5: DayPlan = {
       id: 'dinner',
       time: '晚餐',
       title: '晚餐，順便買隔天早餐',
-      summary: '附近有 Lawson',
+      summary: '附近有 Lawson，24 小時',
       place: 'lawsonMaihama',
     },
   ],
@@ -204,10 +204,10 @@ export const day5: DayPlan = {
           type: 'items',
           heading: '休園就改去',
           items: [
-            { place: 'ikspiari', note: '舞濱站旁的商場，直接去舞濱' },
+            { place: 'ikspiari', note: '舞濱站旁的商場，10:00－22:30，直接去舞濱' },
             {
               place: 'gotembaOutlets',
-              note: '平日 10:00－19:00。動物園提早結束或臨時休園才去，否則會超過包車時間',
+              note: '3 月時間還沒公布，平常 10:00－20:00，2 月到 19:00。動物園提早結束或臨時休園才去，否則會超過包車時間',
             },
           ],
         },
@@ -269,6 +269,10 @@ export const day5: DayPlan = {
     { label: '園區商店', url: `${park}safari-shop/` },
     { label: '帶小孩常見問題', url: `${park}faq/baby/` },
     { label: '自己的車進動物區', url: `${park}tour-safari/safari-by-car/` },
+    {
+      label: '御殿場 Outlets 時間',
+      url: 'https://www.premiumoutlets.co.jp/gotemba/information/info245.html',
+    },
     { label: '日本網友', url: 'https://ichinomemochou.com/1808.html' },
     { label: '氣象廳', url: 'https://www.data.jma.go.jp/stats/etrn/index.php' },
   ],

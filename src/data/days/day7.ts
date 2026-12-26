@@ -24,7 +24,7 @@ export const day7: DayPlan = {
       cost: '大人 3,600 起、4－12 歲 1,500 日圓',
       details: [
         '建議訂 09:30－10:00，10 點多的時段最快賣完',
-        '營業 8:00－22:00。可改時段 3 次，不能退票',
+        '3/05 有開，8:00－22:00，3 月只休 3/11。可改時段 3 次，不能退票',
         '門票當天 0:00 後才會顯示 QR code',
         '是豐洲的 Planets，不是麻布台的 Borderless',
         '出來後不能再進去，先上廁所',
@@ -37,10 +37,11 @@ export const day7: DayPlan = {
       title: 'LaLaport 豐洲',
       summary: '美食街「Marina Kitchen」各吃各的，帶小孩最省事',
       place: 'lalaport',
+      pending: '商場年度休館日還沒公布，2 月再查',
       kid: { level: 'ok', label: '可以' },
       details: [
         '平日 11:30 前或 13:30 後比較好找位子',
-        '營業 10:00－21:00',
+        '商店 10:00－21:00，美食街 11:00 才開',
         '地址：東京都江東区豊洲 2-4-9',
       ],
     },
@@ -119,7 +120,10 @@ export const day7: DayPlan = {
         {
           type: 'items',
           items: [
-            { place: 'senkyaku', note: '江戶街景的美食街。8 樓有免費足湯，9:00－22:00' },
+            {
+              place: 'senkyaku',
+              note: '江戶街景的美食街，餐廳多半 10:00－22:00，3 樓到 20:00。8 樓有免費足湯，9:00－22:00',
+            },
             { place: 'toyosuPark', note: 'LaLaport 旁的海邊公園，小孩可以跑' },
           ],
         },
@@ -149,7 +153,7 @@ export const day7: DayPlan = {
   sources: [
     { label: 'teamLab 官網', url: 'https://www.teamlab.art/jp/e/planets/' },
     { label: 'teamLab 購票', url: 'https://teamlabplanets.dmm.com/zh_tw' },
-    { label: 'LaLaport 豐洲', url: 'https://mitsui-shopping-park.com/lalaport/toyosu/' },
+    { label: 'LaLaport 豐洲', url: 'https://mitsui-shopping-park.com/lalaport/toyosu/hour/' },
     {
       label: '兒童遊樂區',
       url: 'https://mitsui-shopping-park.com/lalaport/mamawith/toyosu/approach/149.html',
