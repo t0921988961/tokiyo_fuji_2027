@@ -29,7 +29,6 @@ const highlights = [
     .map((item) => ({ label: '訂票', text: `${item.title}，${item.tag}`, to: { name: 'todo' } })),
   { label: '現金', text: '2 大 1 小約 7 萬日圓，3/03 前先領好', to: info('cash') },
   { label: '衣物', text: '保暖外套、雨衣、能捲過膝蓋的褲子', to: info('prep') },
-  { label: '小孩', text: '出發前先量身高，迪士尼有 3 種門檻', to: info('prep') },
   { label: '回國', text: '新鮮水果、含肉的食品不能帶回台灣', to: info('return') },
 ]
 </script>

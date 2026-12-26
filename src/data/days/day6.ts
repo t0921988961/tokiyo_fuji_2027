@@ -92,8 +92,8 @@ export const day6: DayPlan = {
   sections: [
     {
       id: 'attractions',
-      title: '設施：身高、排隊、快速通關',
-      hint: '先量身高：81、90、102 公分',
+      title: '設施：排隊、快速通關',
+      hint: '這裡列的，小孩身高都夠',
       area: 'main',
       openOnDesktop: true,
       shortcut: '設施',
@@ -106,37 +106,25 @@ export const day6: DayPlan = {
             {
               title: '美女與野獸',
               meta: '排 140 分',
-              badges: [
-                { label: '能自己坐好就行', tone: 'ok' },
-                { label: '快速通關 2,500', tone: 'plain' },
-              ],
+              badges: [{ label: '快速通關 2,500', tone: 'plain' }],
               note: '最熱門，優先買',
             },
             {
               title: '杯麵歡樂之旅',
               meta: '排 120 分',
-              badges: [
-                { label: '要 81 公分', tone: 'care' },
-                { label: '快速通關 1,500', tone: 'plain' },
-              ],
+              badges: [{ label: '快速通關 1,500', tone: 'plain' }],
               note: '會甩來甩去，節奏快',
             },
             {
               title: '小熊維尼獵蜜記',
               meta: '排 120 分',
-              badges: [
-                { label: '能自己坐好就行', tone: 'ok' },
-                { label: '快速通關 1,500', tone: 'plain' },
-              ],
+              badges: [{ label: '快速通關 1,500', tone: 'plain' }],
               note: '不刺激，適合 5 歲',
             },
             {
               title: '怪獸電力公司',
               meta: '排 120 分',
-              badges: [
-                { label: '能自己坐好就行', tone: 'ok' },
-                { label: '快速通關 1,000', tone: 'plain' },
-              ],
+              badges: [{ label: '快速通關 1,000', tone: 'plain' }],
               note: '拿手電筒找怪獸',
             },
           ],
@@ -148,52 +136,43 @@ export const day6: DayPlan = {
             {
               title: '小飛象、旋轉木馬',
               meta: '排 10－15 分',
-              badges: [{ label: '能自己坐好就行', tone: 'ok' }],
             },
             {
               title: '小小世界',
               meta: '排 15 分',
-              badges: [{ label: '沒有限制', tone: 'ok' }],
               note: '坐船，不刺激',
             },
             {
               title: '卡通城',
               meta: '排 5－30 分',
-              badges: [{ label: '沒有限制', tone: 'ok' }],
               note: '米妮公館、高飛遊漆屋，可以跑跳',
             },
           ],
         },
         {
           type: 'items',
-          heading: '要看身高',
+          heading: '比較刺激，先問小孩敢不敢',
           items: [
             {
               title: '飛濺山',
               meta: '排 25 分',
-              badges: [
-                { label: '要 90 公分', tone: 'care' },
-                { label: '快速通關 1,500', tone: 'plain' },
-              ],
+              badges: [{ label: '快速通關 1,500', tone: 'plain' }],
               note: '會濕，天冷要考慮',
             },
             {
               title: '艾芝迷你雲霄飛車',
               meta: '排 5 分',
-              badges: [{ label: '要 90 公分', tone: 'care' }],
+              note: '小型雲霄飛車，在卡通城',
             },
             {
               title: '巨雷山',
               meta: '排 30 分',
-              badges: [
-                { label: '要 102 公分', tone: 'care' },
-                { label: '快速通關 1,500', tone: 'plain' },
-              ],
+              badges: [{ label: '快速通關 1,500', tone: 'plain' }],
             },
             {
               title: '星際旅行',
               meta: '排 30 分',
-              badges: [{ label: '要 102 公分', tone: 'care' }],
+              note: '3D 影片加座位晃動，容易暈的人不要搭',
             },
           ],
         },

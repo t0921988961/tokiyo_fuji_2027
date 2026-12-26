@@ -78,8 +78,8 @@ export const questions: Todo[] = [
   {
     tag: '同行的人',
     title: '小孩現在幾公分？',
-    note: '迪士尼有 81、90、102 公分三種門檻',
-    done: false,
+    note: '夠高，迪士尼樂園的設施都能搭',
+    done: true,
   },
 ]
 

@@ -110,6 +110,26 @@ export const day3: DayPlan = {
       optional: true,
     },
     {
+      id: 'fujisan-purin',
+      time: '順路',
+      title: '富士山ぷりん（富士山布丁）',
+      summary: '玻璃瓶裝的藍白色布丁，看起來像富士山',
+      place: 'fujisanPurin',
+      kid: { level: 'ok', label: '可以' },
+      cost: '富士山布丁 450 日圓，其他 390 日圓起',
+      payment: 'prepare',
+      deadline: '11:00－18:00，賣完提早關',
+      travel: { text: '從 Lawson 開車約 3 分鐘，到世界遺產中心約 4 分鐘。門口可停 4 台' },
+      details: [
+        '週一有開。官網寫週四公休，Google 地圖寫週六公休，所以 2/27（六）不要去',
+        '怕賣完就吃完午餐先去，從步成開車約 4 分鐘',
+        '要冷藏，製造後只能放 3 天。買當天和隔天要吃的就好，不要當伴手禮帶回台灣',
+        '在 FUJISAN SHOKUPAN（富士山吐司）隔壁。電話 0555-72-9908',
+      ],
+      links: [{ label: '布丁口味和價格', url: 'https://fujisan-purin.com/' }],
+      optional: true,
+    },
+    {
       id: 'heritage-center',
       time: '15:50',
       title: '富士山世界遺產中心',
@@ -160,7 +180,7 @@ export const day3: DayPlan = {
   notes: [
     {
       title: '時間不夠時',
-      text: '先放掉世界遺產中心和 Lawson，留下根場和風穴。這條路線會折返，要先請車行同意。',
+      text: '先放掉世界遺產中心、Lawson 和布丁店，留下根場和風穴。這條路線會折返，要先請車行同意。',
     },
     { title: '車程', text: '全部開車約 1 小時 10 分到 1 小時 50 分。' },
   ],
@@ -323,6 +343,7 @@ export const day3: DayPlan = {
     { label: '雷達巨蛋館', url: 'https://rurubu.jp/andmore/spot/80017788' },
     { label: '根場', url: 'https://saikoiyashinosatonenba.jp/' },
     { label: '富岳風穴', url: 'https://www.mtfuji-cave.com/' },
+    { label: '富士山ぷりん', url: 'https://fujisan-purin.com/' },
     { label: '世界遺產中心', url: 'https://www.fujisan-whc.jp/' },
     { label: '氣象廳', url: 'https://www.data.jma.go.jp/stats/etrn/index.php' },
   ],

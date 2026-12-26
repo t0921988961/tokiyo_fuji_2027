@@ -238,13 +238,12 @@ export const infoSections: (Section & { group: InfoGroupId })[] = [
     id: 'kid',
     group: 'prep',
     title: '出發前先量小孩',
-    hint: '身高、褲襠到腳底的長度',
+    hint: '褲襠到腳底的長度',
     area: 'side',
     blocks: [
       {
         type: 'items',
         items: [
-          { title: '身高', note: '迪士尼有 81、90、102 公分三種門檻，差一點就不能搭' },
           { title: '褲襠到腳底的長度', note: 'teamLab 有水池，不到 40 公分要由大人抱著進去' },
         ],
       },

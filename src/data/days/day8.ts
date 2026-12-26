@@ -24,8 +24,8 @@ export const day8: DayPlan = {
       summary: '先買點心和零食，約 50 分鐘',
       place: 'edoKoji',
       details: [
-        '4 樓 Edo食賓館買點心：芝麻蛋、銀座 WEST 葉子派、砂糖奶油樹',
-        '5 樓唐吉訶德買零食：起司磚、小蝦腰果',
+        '4 樓 Edo食賓館買點心：銀座 WEST 葉子派、BERNE 千層酥、奶油費南雪',
+        '5 樓唐吉訶德買零食：起司磚、抹茶 KitKat',
         '5 樓 HAIKARA 買小孩的：吉伊卡哇機長鑰匙圈',
         '價格和更多推薦看下面的「推薦買什麼」',
         '行李箱先不要託運，分兩組輪流顧行李、輪流逛',
@@ -84,6 +84,7 @@ export const day8: DayPlan = {
       place: 'tiatCentral',
       details: [
         '退稅機「Self Tax Refund」24 小時，掃護照領日圓現金。有些店不能在這裡領，買的時候先問',
+        '夾心餅乾也在這裡買：PRESS BUTTER SAND、N.Y.C.SAND',
         '店家看下面的「出境後買」',
       ],
       shops: ['hanedaUniqlo', 'tiatCentral', 'tokyoSouvenir'],
@@ -121,7 +122,7 @@ export const day8: DayPlan = {
           type: 'text',
           tone: 'plain',
           heading: '先買重的和液體',
-          text: '下面的點心安檢前、出境後都有賣。行李箱塞不下或時間不夠，點心可以出境後再買。',
+          text: '芝麻蛋、砂糖奶油樹、YOKU MOKU 出境後的免稅店也有，行李箱塞不下可以晚點買。其他點心只查到 4 樓有賣，要先買。',
         },
         {
           type: 'items',
@@ -140,21 +141,50 @@ export const day8: DayPlan = {
               note: '34 則提到，有人每次都買給自己吃。酥皮灑粗糖，買盒裝比較不會碎',
             },
             {
-              title: '鴿子餅乾，8 片 1,220 日圓',
-              productName: '豊島屋 鳩サブレー 8枚入',
-              note: '25 則提到。鎌倉的奶油餅乾，鴿子形狀，小孩也適合',
-            },
-            {
               title: 'BERNE 巧克力千層酥，8 個 1,080 日圓',
               productName: 'ベルン ミルフィユ',
               note: '14 則提到。長條千層酥裹巧克力，單個包裝',
             },
             {
-              title: 'ねんりん家年輪蛋糕，1 條 864 日圓',
-              productName: 'ねんりん家 マウントバーム しっかり芽',
-              note: '11 則提到。外層烤得脆，裡面濕潤。蛋糕類放不久，買之前看有效日期',
+              title: 'BUTTER BUTLER 奶油費南雪，8 個 2,160 日圓',
+              productName: 'バターバトラー バターフィナンシェ 8個入',
+              note: '10 則提到，台灣網友也推。蛋糕類放不久，買之前看有效日期',
             },
           ],
+        },
+        {
+          type: 'items',
+          heading: '台灣網友推薦的',
+          hint: 'PTT 17 串、約 400 人的推文和心得，挑這裡買得到的。含稅價，2026 年 12 月查',
+          shops: ['edoSweets'],
+          items: [
+            {
+              title: 'YOKU MOKU 雪茄蛋捲，20 根 1,998 日圓',
+              productName: 'ヨックモック シガール 20本入',
+              note: '6 人提到，有人每次去都買。奶香味重，約可放 40 天',
+            },
+            {
+              title: '砂糖奶油樹，14 個 1,350 日圓',
+              productName: 'シュガーバターサンドの木 14個入',
+              note: '6 人提到，也是羽田官網人氣第 1 名。穀物酥餅夾白巧克力，單片包裝，適合分送同事',
+            },
+            {
+              title: '東京牛奶起司工房餅乾，9 片 1,458 日圓',
+              productName: '東京ミルクチーズ工場 ソルト＆カマンベールクッキー',
+              note: '4 人提到。鹽味卡芒貝爾起司口味，喜歡鹹甜的選這個',
+            },
+            {
+              title: '坂角蝦餅，12 片 1,080 日圓',
+              productName: '坂角総本舖 ゆかり 12枚入',
+              note: '2 人提到。這裡少數鹹的選擇，製造後可放 60 天。對蝦過敏的人不能吃',
+            },
+          ],
+        },
+        {
+          type: 'text',
+          tone: 'plain',
+          heading: '小倉山莊仙貝，回台灣買',
+          text: 'PTT 提到最多的一家（15 人），但第 3 航廈沒查到有賣。台北信義和台中的新光三越 2026 年已經開店。',
         },
         {
           type: 'items',
@@ -162,11 +192,6 @@ export const day8: DayPlan = {
           hint: '先到 4 樓 Edo食賓館找。含稅價，2026 年 12 月查',
           shops: ['edoSweets'],
           items: [
-            {
-              title: '砂糖奶油樹，14 個 1,350 日圓',
-              productName: 'シュガーバターサンドの木 14個入',
-              note: '羽田官網人氣第 1 名。穀物酥餅夾白巧克力，單片包裝，適合分送同事',
-            },
             {
               title: '小熊東京香蕉，8 個 1,404 日圓',
               productName: '空とぶ東京ばな奈くまッス',
@@ -177,16 +202,6 @@ export const day8: DayPlan = {
               productName: '叶匠壽庵 羽雲',
               note: '羽田限定，雲朵圖案。約可放 12 天，回家先吃',
             },
-            {
-              title: 'YOKU MOKU 雪茄蛋捲，20 根 1,998 日圓',
-              productName: 'ヨックモック シガール 20本入',
-              note: '約可放 40 天。30 根 2,970 日圓',
-            },
-            {
-              title: '東京牛奶起司工房餅乾，9 片 1,458 日圓',
-              productName: '東京ミルクチーズ工場 ソルト＆カマンベールクッキー',
-              note: '鹽味卡芒貝爾起司口味，喜歡鹹甜的選這個',
-            },
           ],
         },
         {
@@ -196,9 +211,9 @@ export const day8: DayPlan = {
           shops: ['hanedaDonki', 'hanedaBic'],
           items: [
             {
-              title: '毛穴撫子 米精華面膜',
-              productName: '毛穴撫子 お米のマスク',
-              note: '保濕面膜',
+              title: '曼秀雷敦護唇膏',
+              productName: 'メンソレータム 薬用リップスティック',
+              note: 'PTT 美妝版 7 人推薦，日本買比較便宜。要買日本製的，先看包裝上的產地',
             },
             {
               title: 'DHC 護唇膏',
@@ -219,9 +234,14 @@ export const day8: DayPlan = {
               note: '烤過的起司巧克力磚',
             },
             {
-              title: '小蝦腰果，市區約 650 日圓',
-              productName: '情熱価格 小エビとカシューナッツ',
-              note: '唐吉訶德自有品牌，甜甜鹹鹹',
+              title: '抹茶 KitKat',
+              productName: 'キットカット 抹茶',
+              note: '日本論壇 14 則提到 KitKat，抹茶口味送人很受歡迎',
+            },
+            {
+              title: '龜田幸福米果',
+              productName: '亀田製菓 ハッピーターン',
+              note: '甜甜鹹鹹的米果。台灣和日本網友都說送人反應好',
             },
             {
               title: '蜂蜜起司洋芋片，市區約 200 日圓',
@@ -233,32 +253,52 @@ export const day8: DayPlan = {
         {
           type: 'items',
           heading: '小孩的',
-          hint: '5 樓，價格是 2024 年的，以現場為準',
-          shops: ['hanedaHaikara', 'hanedaToys'],
+          hint: '不一定有貨，價格以現場為準',
+          shops: ['hanedaHaikara', 'edoSweets', 'hanedaDonki'],
           items: [
             {
               title: '吉伊卡哇機長鑰匙圈，440 日圓',
               productName: '空港限定 ちいかわ ダイカットキーホルダー パイロット',
-              note: 'HAIKARA，機場限定',
+              note: '5 樓 HAIKARA，機場限定。2024 年的價格',
             },
             {
-              title: '飛機磁鐵 3 個一組，990 日圓',
-              productName: '飛行機マグネット 3機種セット ANA JAL',
-              note: 'HAIKARA，有 ANA 和 JAL',
+              title: '會飛回來的飛機，2 架 660 日圓',
+              productName: 'AOZORA Looper ブーメランヒコーキ',
+              note: '4 樓 Edo食賓館。標示 6 歲以上，大人陪著組裝、示範',
             },
             {
-              title: '機場積木 nanoblock，1,760 日圓',
-              productName: '博品館 nanoblock Hi! Airport',
-              note: '博品館，10:00 才開。積木只有 4 公釐，要大人陪著拼',
+              title: '卡通 OK 繃',
+              productName: 'キャラクター 絆創膏 キッズ',
+              note: 'PTT 媽寶版 8 人推薦。5 樓唐吉訶德找找看，體積小，路上也用得到',
             },
           ],
         },
         {
           type: 'items',
           heading: '出境後再買',
-          hint: '3 樓免稅店，自己提上飛機',
-          shops: ['tiatCentral'],
+          hint: '3 樓免稅店，自己提上飛機。免稅價，2026 年 12 月查',
+          shops: ['tiatCentral', 'tokyoSouvenir', 'hanedaUniqlo'],
           items: [
+            {
+              title: 'PRESS BUTTER SAND 焦糖奶油夾心餅，9 個 1,975 日圓',
+              productName: 'プレスバターサンド 9個入',
+              note: 'PTT 8 人提到，很多人推原味，也有人覺得偏甜。4 樓沒查到有賣',
+            },
+            {
+              title: 'N.Y.C.SAND 焦糖夾心餅，20 個 4,400 日圓',
+              productName: 'N.Y.C.SAND 羽田空港限定アソート 20個入',
+              note: '日本論壇約 20 則提到。羽田限定，原味和紅酒口味各 10 個',
+            },
+            {
+              title: '薯條三兄弟，10 包 1,122 日圓',
+              productName: 'じゃがポックル 18g×10袋',
+              note: 'PTT 5 人提到。鹹的，盒子大又怕壓，留到這裡買',
+            },
+            {
+              title: 'UNIQLO 無鋼圈內衣、發熱衣',
+              productName: 'ユニクロ ブラトップ ヒートテック',
+              note: 'PTT 美妝版 10 多人推薦。機場店小，3/05 在 LaLaport 先買比較好挑',
+            },
             {
               title: 'ROYCE 生巧克力，約 1,125 日圓',
               productName: 'ロイズ 生チョコレート オーレ',
@@ -395,6 +435,28 @@ export const day8: DayPlan = {
     },
     { label: '日本論壇：東京伴手禮（2026/10）', url: 'https://girlschannel.net/topics/6297210/' },
     { label: '日本論壇：收到會開心的東京伴手禮', url: 'https://girlschannel.net/topics/5267721/' },
+    {
+      label: 'PTT：東京伴手禮疑問',
+      url: 'https://www.ptt.cc/bbs/Japan_Travel/M.1725537697.A.2A6.html',
+    },
+    {
+      label: 'PTT：東京推薦的伴手禮',
+      url: 'https://www.ptt.cc/bbs/Japan_Travel/M.1673324702.A.B0D.html',
+    },
+    {
+      label: 'PTT 美妝版：去日本必買',
+      url: 'https://www.ptt.cc/bbs/BeautySalon/M.1709112982.A.6D7.html',
+    },
+    {
+      label: 'PTT 媽寶版：日本買禮物送小孩',
+      url: 'https://www.ptt.cc/bbs/BabyMother/M.1780910264.A.730.html',
+    },
+    { label: '日本論壇：送外國人的日本零食', url: 'https://girlschannel.net/topics/4698481/' },
+    {
+      label: '羽田免稅店點心目錄',
+      url: 'https://duty-free-japan.jp/haneda/jp/goodsList.aspx?catCd=063&itemCD=',
+    },
+    { label: '小倉山莊門市', url: 'https://ogurasansou.jp.net/store/' },
     { label: '羽田機場人氣商品', url: 'https://tokyo-haneda.com/goods/search.html' },
     { label: '唐吉訶德推薦 40 樣', url: 'https://www.funliday.com/posts/donki-best40/' },
     { label: '第 3 航廈伴手禮', url: 'https://thegate12.com/jp/article/771' },

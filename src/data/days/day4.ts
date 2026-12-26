@@ -57,16 +57,18 @@ export const day4: DayPlan = {
       id: 'oshino',
       time: '10:50',
       title: '忍野八海',
-      summary: '停留 1.5－2 小時，可以吃草餅、烤魚',
+      summary: '停留 1.5－2 小時，可以吃草餅、烤魚、現烤煎餅',
       place: 'oshinoHakkai',
       kid: { level: 'care', label: '要牽好，池子很深' },
       cost: '免費',
       payment: 'prepare',
       details: [
         '早上地面可能結冰',
+        '記得去「手焼堂」買迷你富士山煎餅，就在池子旁邊',
         '不要丟硬幣，也不要伸手進池子',
         '底拔池在資料館裡，9:00－17:00，不定期公休：大人 300、小學生 150 日圓',
       ],
+      shops: ['teyakido'],
       links: [
         { label: '景點介紹', url: 'https://tokyo.letsgojp.com/archives/762067/' },
         {
@@ -253,6 +255,11 @@ export const day4: DayPlan = {
           type: 'items',
           items: [
             {
+              place: 'teyakido',
+              title: '迷你富士山煎餅（手焼堂）',
+              note: '富士山造型，山頂撒糖霜，小包裝可以帶回家。現烤大煎餅約 300 日圓，當場吃。10:00－17:00，不定期公休，出發前可打 0555-84-3106',
+            },
+            {
               title: '忍野八海 草餅',
               meta: '100－150',
               note: '現烤。味噌糰子約 200、烤魚約 1,000 日圓',
@@ -279,6 +286,7 @@ export const day4: DayPlan = {
     { label: '小作 山中湖店', url: 'https://www.kosaku.co.jp/tenpo-yamanakako' },
     { label: '底拔池', url: 'https://www.vill.oshino.lg.jp/page/1631.html' },
     { label: '道の駅 富士吉田', url: 'https://fujiyoshida.net/spot/11' },
+    { label: '手焼堂', url: 'https://yamanashi-guide.com/oshino-hakkai-tabearuki/' },
     { label: '忍野小吃價格', url: 'https://www.jalan.net/news/article/804662/' },
     { label: '河馬船時刻與票價', url: 'https://www.kaba-bus.com/yamanakako.html' },
     { label: '河馬船近況', url: 'https://response.jp/article/2026/12/22/420541.html' },
