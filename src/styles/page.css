@@ -1,0 +1,44 @@
+/* 待辦、包車、實用資訊三頁共用的版面 */
+.page {
+  padding-top: var(--space-4);
+}
+
+.page__title {
+  font-size: var(--text-xl);
+}
+
+.page__heading {
+  margin: var(--space-5) 0 var(--space-2);
+  font-size: 1.25rem;
+}
+
+.page__hint {
+  margin-bottom: var(--space-3);
+  color: var(--color-muted);
+}
+
+.page__columns {
+  display: grid;
+  gap: 0 var(--space-5);
+  margin-top: var(--space-3);
+}
+
+.page__columns > * {
+  min-width: 0;
+}
+
+@media (max-width: 899px) {
+  .page__columns > .folds + .folds {
+    margin-top: var(--space-3);
+  }
+}
+
+@media (min-width: 900px) {
+  .page {
+    padding-top: 0;
+  }
+
+  .page__columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

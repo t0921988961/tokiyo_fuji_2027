@@ -1,12 +1,15 @@
-import { createRouter, createWebHistory } from 'vue-router'
+import { createRouter, createWebHashHistory } from 'vue-router'
 import { getDefaultDay } from '@/composables/useTripToday'
+import CharterView from '@/views/CharterView.vue'
 import DayView from '@/views/DayView.vue'
-import PlannedView from '@/views/PlannedView.vue'
+import InfoView from '@/views/InfoView.vue'
+import TodoView from '@/views/TodoView.vue'
 
 const toDefaultDay = () => ({ name: 'day', params: { day: getDefaultDay() } })
 
 export const router = createRouter({
-  history: createWebHistory(),
+  // GitHub Pages 沒有轉址功能，網址用 # 才能重新整理和直接分享某一天
+  history: createWebHashHistory(),
   routes: [
     { path: '/', redirect: toDefaultDay },
     {
@@ -15,9 +18,9 @@ export const router = createRouter({
       component: DayView,
       props: (route) => ({ day: Number(route.params.day) }),
     },
-    { path: '/todo', name: 'todo', component: PlannedView, props: { title: '待辦' } },
-    { path: '/charter', name: 'charter', component: PlannedView, props: { title: '包車' } },
-    { path: '/info', name: 'info', component: PlannedView, props: { title: '實用資訊' } },
+    { path: '/todo', name: 'todo', component: TodoView },
+    { path: '/charter', name: 'charter', component: CharterView },
+    { path: '/info', name: 'info', component: InfoView },
     { path: '/:pathMatch(.*)*', redirect: toDefaultDay },
   ],
   scrollBehavior: (_to, _from, saved) => saved ?? { top: 0 },

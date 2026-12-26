@@ -5,6 +5,7 @@ import { places } from '@/data/places'
 import { trafficLegs } from '@/data/traffic'
 import type { DayPlan, DaySummary } from '@/types/trip'
 import FoldSection from './FoldSection.vue'
+import LinkList from './LinkList.vue'
 import MapButton from './MapButton.vue'
 import SectionFold from './SectionFold.vue'
 import StopCard from './StopCard.vue'
@@ -106,11 +107,7 @@ function openSection(id: string) {
         <TrafficList :legs="traffic" />
       </FoldSection>
       <FoldSection title="資料來源" hint="查於 2026/12/25－26">
-        <ul class="sources">
-          <li v-for="source in plan.sources" :key="source.url">
-            <a :href="source.url" target="_blank" rel="noopener noreferrer">{{ source.label }}</a>
-          </li>
-        </ul>
+        <LinkList :links="plan.sources" />
       </FoldSection>
     </aside>
   </div>
@@ -212,18 +209,6 @@ function openSection(id: string) {
 
 .day__main .day__sections {
   margin-top: var(--space-5);
-}
-
-.sources {
-  display: flex;
-  flex-wrap: wrap;
-  column-gap: var(--space-4);
-}
-
-.sources a {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--tap);
 }
 
 @media (min-width: 768px) {
