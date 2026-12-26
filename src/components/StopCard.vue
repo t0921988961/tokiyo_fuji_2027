@@ -144,6 +144,10 @@ const hasMore = computed(() => Boolean(props.stop.details?.length || props.stop.
   cursor: pointer;
 }
 
+.stop__toggle:first-child {
+  margin-left: calc(var(--space-3) * -1);
+}
+
 .stop__chevron--open {
   transform: rotate(180deg);
 }
