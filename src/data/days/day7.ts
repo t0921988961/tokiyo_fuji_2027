@@ -2,7 +2,7 @@ import type { DayPlan } from '@/types/trip'
 
 export const day7: DayPlan = {
   day: 7,
-  hotel: { place: 'maihamaView', note: '第 3 晚，隔天 08:30 退房' },
+  hotel: { place: 'maihamaView', note: '隔天 08:30 就要退房出發' },
   alerts: ['teamLab 3 月票還沒開賣，買到再排其他行程', '全家穿能捲過膝蓋的褲子，要赤腳走水'],
   stops: [
     {

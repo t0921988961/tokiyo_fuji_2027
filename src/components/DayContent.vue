@@ -2,13 +2,12 @@
 import { computed } from 'vue'
 import { useMediaQuery } from '@/composables/useMediaQuery'
 import { findCurrentStop, getToday, useNow } from '@/composables/useTripToday'
-import { places } from '@/data/places'
 import { trafficLegs } from '@/data/traffic'
 import type { DayPlan, DaySummary } from '@/types/trip'
 import DayPager from './DayPager.vue'
 import FoldSection from './FoldSection.vue'
+import HotelCard from './HotelCard.vue'
 import LinkList from './LinkList.vue'
-import MapButton from './MapButton.vue'
 import SectionFold from './SectionFold.vue'
 import StopCard from './StopCard.vue'
 import TrafficList from './TrafficList.vue'
@@ -104,14 +103,7 @@ function jumpTo(id: string) {
     </div>
 
     <aside class="day__sections" aria-label="住宿、備案與補充">
-      <div v-if="plan.hotel" id="hotel" class="hotel">
-        <div>
-          <p class="hotel__label">今晚住</p>
-          <p class="hotel__name">{{ places[plan.hotel.place].name }}</p>
-          <p class="hotel__note">{{ plan.hotel.note }}</p>
-        </div>
-        <MapButton :place="plan.hotel.place" compact />
-      </div>
+      <HotelCard v-if="plan.hotel" id="hotel" v-bind="plan.hotel" />
       <SectionFold
         v-for="section in sideSections"
         :key="section.id"
@@ -202,32 +194,6 @@ function jumpTo(id: string) {
   display: grid;
   gap: var(--space-3);
   margin-top: var(--space-5);
-}
-
-.hotel {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-  padding: var(--space-4);
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius);
-  background: var(--color-surface);
-  box-shadow: var(--shadow);
-  scroll-margin-top: 84px;
-}
-
-.hotel__label,
-.hotel__note {
-  color: var(--color-muted);
-  font-size: var(--text-sm);
-}
-
-.hotel__name {
-  color: var(--color-navy);
-  font-size: var(--text-lg);
-  font-weight: 600;
-  line-height: 1.4;
 }
 
 .note {

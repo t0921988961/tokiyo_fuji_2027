@@ -12,6 +12,8 @@ export const places = {
   lawsonTownHall: { name: 'Lawson 河口湖町公所前', mapUrl: share('r8bEubFqeuTLZba69') },
   heritageCenter: { name: '富士山世界遺產中心', mapUrl: share('WJ5WwyrizTn4fGPQ8') },
   meguFuji: { name: 'Megu Fuji Plus+', mapUrl: share('rtnmkUeFFUYj3hbTA') },
+  meguFujiDesk: { name: 'Megu Fuji 2021（辦入住）', mapUrl: cid('7533269394671875950') },
+  dailyYamazaki: { name: 'Daily Yamazaki 便利商店', mapUrl: cid('2959104342352953578') },
   numazuSushi: { name: '沼津魚がし鮨 富士吉田店', mapUrl: share('4ksPjt5Dt5cNRaW7A') },
   aiya: { name: '藍屋', mapUrl: cid('5481658932821470207') },
   saizeriya: { name: '薩莉亞', mapUrl: cid('4460515672517906178') },

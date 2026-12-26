@@ -3,7 +3,7 @@ import { dinnerNearMegu } from './shared'
 
 export const day3: DayPlan = {
   day: 3,
-  hotel: { place: 'meguFuji', note: '16:00 後入住，住 2 晚。沒有附晚餐' },
+  hotel: { place: 'meguFuji' },
   alerts: [
     '09:00 退房出發',
     '11:40 前離開本町通，中午去步成容易塞車',
@@ -14,7 +14,7 @@ export const day3: DayPlan = {
       id: 'depart',
       time: '09:00',
       title: '早餐後退房出發',
-      summary: '包車 8 小時，用到 17:00',
+      summary: '飯店早餐大人有附。包車 8 小時，用到 17:00',
       pending: '中途加入的人幾點到河口湖站',
     },
     {
@@ -119,6 +119,12 @@ export const day3: DayPlan = {
       title: 'Megu Fuji Plus+ 入住',
       summary: '16:00 起可以入住。包車只到 17:00',
       place: 'meguFuji',
+      pending: '跟民宿確認在哪裡拿鑰匙',
+      details: [
+        '訂房網站寫要先到 Megu Fuji 2021 辦入住，兩棟不在一起。如果是，請司機先繞過去',
+        '到之前 48 小時先聯絡民宿：0555-28-5750',
+      ],
+      shops: ['meguFujiDesk'],
     },
     {
       id: 'dinner',
@@ -131,6 +137,13 @@ export const day3: DayPlan = {
       payment: 'card',
       travel: { text: '從民宿走路 3 分鐘' },
       details: ['營業 11:00－21:00', '人太多就改去藍屋或薩莉亞，看「晚餐備案」'],
+    },
+    {
+      id: 'buy-breakfast',
+      time: '晚餐後',
+      title: '買隔天早餐',
+      summary: '民宿沒有附早餐，隔天 08:30 就出發。便利商店就在旁邊',
+      place: 'dailyYamazaki',
     },
   ],
   notes: [

@@ -1,4 +1,5 @@
 import type { Section } from '@/types/trip'
+import { hotels, type HotelId } from './hotels'
 
 /** 實用資訊的分類，id 會出現在網址 */
 export const infoGroups = [
@@ -56,21 +57,15 @@ export const infoSections: (Section & { group: InfoGroupId })[] = [
     id: 'hotels',
     group: 'stay',
     title: '住宿',
+    hint: '入住、退房時間，有沒有早餐',
     area: 'side',
     blocks: [
       {
         type: 'items',
-        items: [
-          {
-            place: 'newCentury',
-            note: '2/27－3/01，2 晚。15:00 起可入住，附晚餐。最近站牌：Red Line 13 號',
-          },
-          { place: 'meguFuji', note: '3/01－3/03，2 晚。16:00 起可入住，在富士吉田，沒有附晚餐' },
-          {
-            place: 'maihamaView',
-            note: '3/03－3/06，3 晚。15:00 起可入住。舊名東京灣舞濱酒店。1-34 Maihama, Urayasu, Chiba 279-0031，電話 047-355-1222',
-          },
-        ],
+        items: Object.entries(hotels).map(([place, hotel]) => ({
+          place: place as HotelId,
+          note: `${hotel.stay}。入住 ${hotel.checkIn}，退房 ${hotel.checkOut}。早餐：${hotel.breakfast}。晚餐：${hotel.dinner}`,
+        })),
       },
     ],
   },

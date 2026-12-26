@@ -1,3 +1,4 @@
+import type { HotelId } from '@/data/hotels'
 import type { PlaceId } from '@/data/places'
 
 export interface Link {
@@ -98,7 +99,8 @@ export interface DaySummary {
 
 export interface DayPlan {
   day: number
-  hotel?: { place: PlaceId; note: string }
+  /** 入住、退房、早晚餐寫在 hotels.ts，note 只寫當天才要知道的事 */
+  hotel?: { place: HotelId; note?: string }
   /** 當天要注意的事，每日頁和總覽都會顯示 */
   alerts: string[]
   stops: Stop[]

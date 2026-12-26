@@ -2,10 +2,7 @@ import type { DayPlan } from '@/types/trip'
 
 export const day1: DayPlan = {
   day: 1,
-  hotel: {
-    place: 'newCentury',
-    note: '15:00 起可入住，住 2 晚，附晚餐。超過 18:00 才到要先打電話',
-  },
+  hotel: { place: 'newCentury' },
   alerts: [
     '07:15 從松山第 1 航廈起飛',
     '長崎公園末班車 18:31',

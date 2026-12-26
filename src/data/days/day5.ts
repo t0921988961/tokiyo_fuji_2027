@@ -4,7 +4,7 @@ const park = 'https://www.fujisafari.co.jp/'
 
 export const day5: DayPlan = {
   day: 5,
-  hotel: { place: 'maihamaView', note: '15:00 起可入住，住 3 晚。舊名東京灣舞濱酒店' },
+  hotel: { place: 'maihamaView', note: '舊名東京灣舞濱酒店' },
   alerts: [
     '10:00 才開門，最晚 15:30 入園',
     '搭「叢林巴士」，不要買成「超級叢林巴士」',

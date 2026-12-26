@@ -4,7 +4,7 @@ const disney = 'https://www.tokyodisneyresort.jp/tc/'
 
 export const day6: DayPlan = {
   day: 6,
-  hotel: { place: 'maihamaView', note: '第 2 晚。晚上從舞濱站搭接駁車回來' },
+  hotel: { place: 'maihamaView', note: '晚上從舞濱站搭接駁車回來' },
   alerts: [
     '07:40 搭接駁車去樂園',
     '前一晚在官方 App 綁好門票和信用卡',

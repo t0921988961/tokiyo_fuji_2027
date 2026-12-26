@@ -2,14 +2,15 @@ import type { DayPlan } from '@/types/trip'
 
 export const day2: DayPlan = {
   day: 2,
-  hotel: { place: 'newCentury', note: '第 2 晚，附晚餐。最近站牌是 Red Line 13 號' },
+  hotel: { place: 'newCentury', note: '最近站牌是 Red Line 13 號' },
   alerts: ['09:37 搭首班巴士去纜車', '午餐只收現金', '大石公園末班車 18:27'],
   stops: [
     {
       id: 'breakfast',
       time: '早餐',
       title: '飯店早餐',
-      summary: '吃完走到 13 號站等 09:37 的巴士',
+      summary: '大人有附。吃完走到 13 號站等 09:37 的巴士',
+      details: ['小孩的早餐沒有包含，入住時問櫃檯怎麼加'],
     },
     {
       id: 'ropeway',

@@ -3,7 +3,7 @@ import { dinnerNearMegu } from './shared'
 
 export const day4: DayPlan = {
   day: 4,
-  hotel: { place: 'meguFuji', note: '第 2 晚，沒有附晚餐' },
+  hotel: { place: 'meguFuji' },
   alerts: ['08:30 出發，要先跟車行確認', '河馬船先訂 14:30，最後一班 15:15', '強風或下雪時船會停'],
   stops: [
     {
@@ -135,6 +135,13 @@ export const day4: DayPlan = {
       links: [
         { label: 'Tabelog', url: 'https://tabelog.com/tw/yamanashi/A1903/A190301/19005209/' },
       ],
+    },
+    {
+      id: 'buy-breakfast',
+      time: '晚餐後',
+      title: '買隔天早餐',
+      summary: '民宿沒有附早餐，隔天 08:50 出發',
+      place: 'dailyYamazaki',
     },
   ],
   notes: [

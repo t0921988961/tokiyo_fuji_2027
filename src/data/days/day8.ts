@@ -21,17 +21,17 @@ export const day8: DayPlan = {
       id: 'shop-before',
       time: '09:20',
       title: '先逛 4 樓、5 樓，買要託運的',
-      summary: '液體、點心、藥妝先買，約 50 分鐘',
+      summary: '先買點心和零食，約 50 分鐘',
       place: 'edoKoji',
       details: [
-        '4 樓 Edo食賓館買點心：砂糖奶油樹、小熊東京香蕉、虎屋羊羹',
-        '5 樓唐吉訶德買藥妝和零食：蒸氣眼罩、穴位貼布、眼藥水',
+        '4 樓 Edo食賓館買點心：芝麻蛋、銀座 WEST 葉子派、砂糖奶油樹',
+        '5 樓唐吉訶德買零食：起司磚、小蝦腰果',
         '5 樓 HAIKARA 買小孩的：吉伊卡哇機長鑰匙圈',
         '價格和更多推薦看下面的「推薦買什麼」',
         '行李箱先不要託運，分兩組輪流顧行李、輪流逛',
         '同一家店滿 5,000 日圓（未稅）才能退稅，結帳時要出示護照',
       ],
-      shops: ['edoSweets', 'hanedaBic', 'hanedaDonki', 'hanedaHaikara', 'hanedaDrug'],
+      shops: ['edoSweets', 'hanedaDonki', 'hanedaHaikara', 'hanedaBic'],
     },
     {
       id: 'tax',
@@ -80,7 +80,7 @@ export const day8: DayPlan = {
       id: 'shop-after',
       time: '11:25',
       title: '領退稅現金，逛 3 樓免稅店',
-      summary: 'UNIQLO、酒、化妝品在這裡買，約 20 分鐘',
+      summary: 'UNIQLO、化妝品在這裡買，約 20 分鐘',
       place: 'tiatCentral',
       details: [
         '退稅機「Self Tax Refund」24 小時，掃護照領日圓現金。有些店不能在這裡領，買的時候先問',
@@ -120,12 +120,45 @@ export const day8: DayPlan = {
         {
           type: 'text',
           tone: 'plain',
-          heading: '先買重的、液體和藥妝',
+          heading: '先買重的和液體',
           text: '下面的點心安檢前、出境後都有賣。行李箱塞不下或時間不夠，點心可以出境後再買。',
         },
         {
           type: 'items',
-          heading: '點心',
+          heading: '日本人推薦的',
+          hint: '日本論壇近兩年 5 串、約 2,000 則留言，挑常被提到、這裡買得到的。含稅價，2026 年 12 月查',
+          shops: ['edoSweets'],
+          items: [
+            {
+              title: '芝麻蛋 ごまたまご，12 個 1,620 日圓',
+              productName: '東京たまご ごまたまご',
+              note: '41 則提到。外層白巧克力，裡面是黑芝麻餡，有人說收到這個比東京香蕉開心',
+            },
+            {
+              title: '銀座 WEST 葉子派，8 片 1,620 日圓',
+              productName: '銀座ウエスト リーフパイ',
+              note: '34 則提到，有人每次都買給自己吃。酥皮灑粗糖，買盒裝比較不會碎',
+            },
+            {
+              title: '鴿子餅乾，8 片 1,220 日圓',
+              productName: '豊島屋 鳩サブレー 8枚入',
+              note: '25 則提到。鎌倉的奶油餅乾，鴿子形狀，小孩也適合',
+            },
+            {
+              title: 'BERNE 巧克力千層酥，8 個 1,080 日圓',
+              productName: 'ベルン ミルフィユ',
+              note: '14 則提到。長條千層酥裹巧克力，單個包裝',
+            },
+            {
+              title: 'ねんりん家年輪蛋糕，1 條 864 日圓',
+              productName: 'ねんりん家 マウントバーム しっかり芽',
+              note: '11 則提到。外層烤得脆，裡面濕潤。蛋糕類放不久，買之前看有效日期',
+            },
+          ],
+        },
+        {
+          type: 'items',
+          heading: '其他點心',
           hint: '先到 4 樓 Edo食賓館找。含稅價，2026 年 12 月查',
           shops: ['edoSweets'],
           items: [
@@ -138,11 +171,6 @@ export const day8: DayPlan = {
               title: '小熊東京香蕉，8 個 1,404 日圓',
               productName: '空とぶ東京ばな奈くまッス',
               note: '羽田機場版，蜂蜜香蕉口味，小孩會喜歡。蛋糕類放不久，買之前看有效日期',
-            },
-            {
-              title: '虎屋羊羹，7 條 2,484 日圓',
-              productName: 'とらや 空港限定 小形羊羹 7本入',
-              note: '機場限定包裝，約可放 8 個月，適合送長輩。放託運比較保險',
             },
             {
               title: '羽雲銅鑼燒，5 個 1,296 日圓',
@@ -168,21 +196,6 @@ export const day8: DayPlan = {
           shops: ['hanedaDonki', 'hanedaBic'],
           items: [
             {
-              title: '花王蒸氣眼罩',
-              productName: 'めぐりズム 蒸気でホットアイマスク',
-              note: '會自己變熱，飛機上也能用',
-            },
-            {
-              title: 'ROIHI-TSUBOKO 穴位貼布',
-              productName: 'ロイヒつぼ膏',
-              note: '圓形小貼布，有溫熱感，貼肩頸和腰',
-            },
-            {
-              title: '休足時間 涼感貼片',
-              productName: '休足時間 ライオン',
-              note: '走一整天後貼小腿、腳底',
-            },
-            {
               title: '毛穴撫子 米精華面膜',
               productName: '毛穴撫子 お米のマスク',
               note: '保濕面膜',
@@ -191,29 +204,6 @@ export const day8: DayPlan = {
               title: 'DHC 護唇膏',
               productName: 'DHC 薬用リップクリーム',
               note: '體積小，適合分送',
-            },
-          ],
-        },
-        {
-          type: 'items',
-          heading: '常備藥',
-          hint: '帶回台灣每種最多 12 盒，全部合計 36 盒。這些是大人用的，不要給小孩',
-          shops: ['hanedaDonki', 'hanedaDrug'],
-          items: [
-            {
-              title: '合利他命 EX PLUS',
-              productName: 'アリナミンEXプラス',
-              note: '維他命 B 群',
-            },
-            {
-              title: 'EVE 止痛藥',
-              productName: 'イブクイック頭痛薬',
-              note: '盒子長得很像，有好幾種，不確定就問藥師',
-            },
-            {
-              title: '小花眼藥水',
-              productName: 'ロートリセb 目薬',
-              note: '粉紅色盒子。戴隱形眼鏡的人要買另一款，先問藥師',
             },
           ],
         },
@@ -270,11 +260,6 @@ export const day8: DayPlan = {
           shops: ['tiatCentral'],
           items: [
             {
-              title: '酒，例如獺祭三割九分',
-              productName: '獺祭 純米大吟醸 磨き三割九分 720ml',
-              note: '安檢前的店賣 3,784 日圓，出境後可以比價。滿 18 歲，每人 1.5 公升以內免稅',
-            },
-            {
               title: 'ROYCE 生巧克力，約 1,125 日圓',
               productName: 'ロイズ 生チョコレート オーレ',
               note: '要冷藏，結帳時問有沒有保冷袋，回家馬上冰',
@@ -286,7 +271,7 @@ export const day8: DayPlan = {
     {
       id: 'before-bags',
       title: '託運前買：4 樓、5 樓',
-      hint: '液體、點心、藥妝，買完放進行李箱',
+      hint: '液體、點心、零食，買完放進行李箱',
       area: 'main',
       openOnDesktop: true,
       shortcut: '託運前買',
@@ -337,7 +322,7 @@ export const day8: DayPlan = {
     {
       id: 'after-bags',
       title: '出境後買：3 樓',
-      hint: 'UNIQLO、酒、化妝品，買完自己提上飛機',
+      hint: 'UNIQLO、化妝品，買完自己提上飛機',
       area: 'main',
       openOnDesktop: true,
       shortcut: '出境後買',
@@ -346,7 +331,7 @@ export const day8: DayPlan = {
           type: 'text',
           tone: 'plain',
           heading: '這時不能再放託運',
-          text: '全部要手提上飛機，不要買太多。酒和化妝水可以在這裡買，已經過了安檢，直飛台北可以帶。不用再辦退稅。',
+          text: '全部要手提上飛機，不要買太多。化妝水可以在這裡買，已經過了安檢，直飛台北可以帶。不用再辦退稅。',
         },
         {
           type: 'items',
@@ -357,7 +342,7 @@ export const day8: DayPlan = {
             },
             {
               place: 'tiatCentral',
-              note: '3 樓，24 小時。大型綜合免稅店，有化妝品、酒、食品',
+              note: '3 樓，24 小時。大型綜合免稅店，有化妝品、食品',
             },
             {
               place: 'tokyoSouvenir',
@@ -408,10 +393,11 @@ export const day8: DayPlan = {
       label: '江戶小路與展望台',
       url: 'https://tabichannel.com/article/928/haneda_international_terminal',
     },
+    { label: '日本論壇：東京伴手禮（2026/10）', url: 'https://girlschannel.net/topics/6297210/' },
+    { label: '日本論壇：收到會開心的東京伴手禮', url: 'https://girlschannel.net/topics/5267721/' },
     { label: '羽田機場人氣商品', url: 'https://tokyo-haneda.com/goods/search.html' },
     { label: '唐吉訶德推薦 40 樣', url: 'https://www.funliday.com/posts/donki-best40/' },
     { label: '第 3 航廈伴手禮', url: 'https://thegate12.com/jp/article/771' },
-    { label: '藥品限量', url: 'https://www.fda.gov.tw/TC/siteListContent.aspx?id=51607' },
     { label: '羽田機場商店', url: 'https://tokyo-haneda.com/shop_and_dine/search_s.html' },
     { label: '羽田機場免稅店', url: 'https://tokyo-haneda.com/shop_and_dine/search_df.html' },
     { label: '氣象廳', url: 'https://www.data.jma.go.jp/stats/etrn/index.php' },
