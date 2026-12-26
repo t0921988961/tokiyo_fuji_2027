@@ -1,0 +1,10 @@
+#!/bin/sh
+# main 有新 commit 就上傳，GitHub Actions 會接著更新網站
+[ "$(git symbolic-ref --quiet --short HEAD)" = "main" ] || exit 0
+
+if git push --quiet origin main; then
+  echo "已上傳，約 1 分鐘後更新：https://t0921988961.github.io/tokiyo_fuji_2027/"
+  echo "部署結果：https://github.com/t0921988961/tokiyo_fuji_2027/actions"
+else
+  echo "commit 已存在本機，但上傳失敗，網站還沒更新。處理方式看 README 的「部署」。" >&2
+fi

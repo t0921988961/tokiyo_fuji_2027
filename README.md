@@ -50,4 +50,27 @@ npm run build
 
 ## 部署
 
-推送到 `main` 後，`.github/workflows/deploy.yml` 會自動檢查並更新 GitHub Pages。
+在 `main` commit 後會自動上傳並更新網站，不用另外 push：
+
+1. `.githooks/post-commit` 把 commit 上傳到 GitHub。
+2. `.github/workflows/deploy.yml` 檢查並更新 GitHub Pages，約 1 分鐘。檢查沒過就不會更新，網站維持舊版。
+
+commit 後會直接公開，所以 commit 前先跑「上線前檢查」。還不想公開的改動，先放在其他分支。
+
+重新 clone 後，要執行一次才會自動上傳：
+
+```bash
+git config core.hooksPath .githooks
+```
+
+上傳失敗時，commit 還在本機。先看錯誤訊息，修好後執行：
+
+```bash
+git push origin main
+```
+
+訊息是 `Permission denied (publickey)` 時，代表鑰匙圈裡沒有金鑰密碼。執行下面這行，輸入一次密碼：
+
+```bash
+ssh-add --apple-use-keychain ~/.ssh/id_ed25519_github
+```

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import ContentBlock from '@/components/ContentBlock.vue'
 import DocumentList from '@/components/DocumentList.vue'
 import LinkList from '@/components/LinkList.vue'
 import { documents, infoSources } from '@/data/documents'
@@ -10,9 +11,15 @@ import { documents, infoSources } from '@/data/documents'
     <div class="page__columns">
       <section>
         <h2 class="page__heading">原始 PDF</h2>
-        <p class="page__hint">
-          PDF 是建立當天的版本，之後的更新只改網頁。兩邊不一樣時，以網頁為準。下載後沒網路也能看。
-        </p>
+        <ContentBlock
+          class="notice"
+          :block="{
+            type: 'text',
+            tone: 'care',
+            heading: 'PDF 是最初的版本，請以網站為準',
+            text: '之後的更新只會改網站，PDF 不會跟著改。',
+          }"
+        />
         <DocumentList :items="documents" />
       </section>
       <section>
@@ -23,3 +30,9 @@ import { documents, infoSources } from '@/data/documents'
     </div>
   </div>
 </template>
+
+<style scoped>
+.notice {
+  margin-bottom: var(--space-3);
+}
+</style>

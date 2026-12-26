@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { TripDocument } from '@/data/documents'
+import InfoBadge from './InfoBadge.vue'
 
 defineProps<{ items: TripDocument[] }>()
 
@@ -11,7 +12,10 @@ const urlOf = (file: string) => `${import.meta.env.BASE_URL}pdf/${file}`
     <li v-for="item in items" :key="item.file" class="doc">
       <b class="doc__title">{{ item.title }}</b>
       <p>{{ item.note }}</p>
-      <p class="doc__meta">建立於 {{ item.createdAt }}，{{ item.pages }} 頁，{{ item.size }}</p>
+      <p class="doc__meta">
+        <InfoBadge tone="care">建立於 {{ item.createdAt }}</InfoBadge>
+        {{ item.pages }} 頁，{{ item.size }}
+      </p>
       <div class="doc__actions">
         <a
           class="doc__button doc__button--main"
@@ -53,6 +57,11 @@ const urlOf = (file: string) => `${import.meta.env.BASE_URL}pdf/${file}`
 }
 
 .doc__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  margin-top: var(--space-1);
   color: var(--color-muted);
 }
 
