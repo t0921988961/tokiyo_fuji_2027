@@ -2,6 +2,8 @@
 
 給同行的人看的行程網頁。Vue 3、TypeScript、Vite。
 
+AI Agent 先讀 `AGENTS.md`，裡面有規則、已決定的事和還沒確認的事。
+
 ## 在自己電腦上看
 
 ```bash
