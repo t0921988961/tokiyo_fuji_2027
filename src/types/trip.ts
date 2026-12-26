@@ -32,6 +32,8 @@ export interface Stop {
   /** 怎麼到這一站；warn 代表容易塞車 */
   travel?: { text: string; warn?: boolean }
   details?: string[]
+  /** 這一站會逛的店，每家一個地圖按鈕 */
+  shops?: PlaceId[]
   links?: Link[]
 }
 
@@ -48,13 +50,16 @@ interface ItemBase {
 /** 清單的一列：地點會帶出名稱和地圖按鈕，其他項目要自己寫名稱 */
 export type Item = ItemBase &
   (
-    | { place: PlaceId; title?: string; meta?: never }
-    | { place?: never; title: string; meta?: string }
+    | { place: PlaceId; title?: string; meta?: never; productName?: never }
+    | { place?: never; title: string; meta?: string; productName?: never }
+    /** productName 是日文品名：給店員看，也用來搜尋圖片 */
+    | { place?: never; title: string; meta?: never; productName: string }
   )
 
 export type Block =
   | { type: 'text'; heading?: string; text: string; tone?: 'warn' | 'care' | 'plain' }
-  | { type: 'items'; heading?: string; hint?: string; items: Item[] }
+  /** shops：這一組東西在哪些店買，每家一個地圖按鈕 */
+  | { type: 'items'; heading?: string; hint?: string; shops?: PlaceId[]; items: Item[] }
   | { type: 'steps'; heading?: string; items: { title: string; text: string }[] }
 
 export interface Section {

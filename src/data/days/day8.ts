@@ -31,6 +31,7 @@ export const day8: DayPlan = {
         '行李箱先不要託運，分兩組輪流顧行李、輪流逛',
         '同一家店滿 5,000 日圓（未稅）才能退稅，結帳時要出示護照',
       ],
+      shops: ['edoSweets', 'hanedaBic', 'hanedaDonki', 'hanedaHaikara', 'hanedaDrug'],
     },
     {
       id: 'tax',
@@ -63,6 +64,7 @@ export const day8: DayPlan = {
       time: '10:45',
       title: '5 樓玩具店、展望台',
       summary: '玩具店 10:00 才開，託運後兩手空空再帶小孩去',
+      shops: ['hanedaToys', 'hanedaGacha'],
       place: 'hanedaDeck',
       kid: { level: 'ok', label: '可以看飛機' },
       cost: '展望台免費',
@@ -84,6 +86,7 @@ export const day8: DayPlan = {
         '退稅機「Self Tax Refund」24 小時，掃護照領日圓現金。有些店不能在這裡領，買的時候先問',
         '店家看下面的「出境後買」',
       ],
+      shops: ['hanedaUniqlo', 'tiatCentral', 'tokyoSouvenir'],
     },
     {
       id: 'gate',
@@ -109,7 +112,7 @@ export const day8: DayPlan = {
     {
       id: 'picks',
       title: '推薦買什麼',
-      hint: '點心、藥妝、小孩的禮物，附價格',
+      hint: '按「圖片」看長相，日文可以給店員看',
       area: 'main',
       openOnDesktop: true,
       shortcut: '買什麼',
@@ -124,53 +127,116 @@ export const day8: DayPlan = {
           type: 'items',
           heading: '點心',
           hint: '先到 4 樓 Edo食賓館找。含稅價，2026 年 12 月查',
+          shops: ['edoSweets'],
           items: [
             {
               title: '砂糖奶油樹，14 個 1,350 日圓',
+              productName: 'シュガーバターサンドの木 14個入',
               note: '羽田官網人氣第 1 名。穀物酥餅夾白巧克力，單片包裝，適合分送同事',
             },
             {
               title: '小熊東京香蕉，8 個 1,404 日圓',
+              productName: '空とぶ東京ばな奈くまッス',
               note: '羽田機場版，蜂蜜香蕉口味，小孩會喜歡。蛋糕類放不久，買之前看有效日期',
             },
             {
               title: '虎屋羊羹，7 條 2,484 日圓',
+              productName: 'とらや 空港限定 小形羊羹 7本入',
               note: '機場限定包裝，約可放 8 個月，適合送長輩。放託運比較保險',
             },
             {
               title: '羽雲銅鑼燒，5 個 1,296 日圓',
+              productName: '叶匠壽庵 羽雲',
               note: '羽田限定，雲朵圖案。約可放 12 天，回家先吃',
             },
             {
               title: 'YOKU MOKU 雪茄蛋捲，20 根 1,998 日圓',
+              productName: 'ヨックモック シガール 20本入',
               note: '約可放 40 天。30 根 2,970 日圓',
             },
             {
               title: '東京牛奶起司工房餅乾，9 片 1,458 日圓',
+              productName: '東京ミルクチーズ工場 ソルト＆カマンベールクッキー',
               note: '鹽味卡芒貝爾起司口味，喜歡鹹甜的選這個',
             },
           ],
         },
         {
           type: 'items',
-          heading: '藥妝和零食',
+          heading: '藥妝',
           hint: '5 樓唐吉訶德、4 樓 Air BicCamera。機場店比較小，不一定每樣都有',
+          shops: ['hanedaDonki', 'hanedaBic'],
           items: [
             {
-              title: '旅行後用得到',
-              note: '花王蒸氣眼罩、ROIHI-TSUBOKO 穴位貼布、休足貼片',
+              title: '花王蒸氣眼罩',
+              productName: 'めぐりズム 蒸気でホットアイマスク',
+              note: '會自己變熱，飛機上也能用',
             },
             {
-              title: '常備藥',
-              note: '合利他命 EX PLUS、EVE 止痛藥、小花眼藥水。帶回台灣每種最多 12 盒，全部合計 36 盒',
+              title: 'ROIHI-TSUBOKO 穴位貼布',
+              productName: 'ロイヒつぼ膏',
+              note: '圓形小貼布，有溫熱感，貼肩頸和腰',
             },
             {
-              title: '保養',
-              note: '毛穴撫子米精華面膜、DHC 護唇膏',
+              title: '休足時間 涼感貼片',
+              productName: '休足時間 ライオン',
+              note: '走一整天後貼小腿、腳底',
             },
             {
-              title: '零食',
-              note: '森永 BAKE 起司磚、小蝦腰果、情熱價格蜂蜜起司洋芋片。含肉的泡麵不能帶回台灣',
+              title: '毛穴撫子 米精華面膜',
+              productName: '毛穴撫子 お米のマスク',
+              note: '保濕面膜',
+            },
+            {
+              title: 'DHC 護唇膏',
+              productName: 'DHC 薬用リップクリーム',
+              note: '體積小，適合分送',
+            },
+          ],
+        },
+        {
+          type: 'items',
+          heading: '常備藥',
+          hint: '帶回台灣每種最多 12 盒，全部合計 36 盒。這些是大人用的，不要給小孩',
+          shops: ['hanedaDonki', 'hanedaDrug'],
+          items: [
+            {
+              title: '合利他命 EX PLUS',
+              productName: 'アリナミンEXプラス',
+              note: '維他命 B 群',
+            },
+            {
+              title: 'EVE 止痛藥',
+              productName: 'イブクイック頭痛薬',
+              note: '盒子長得很像，有好幾種，不確定就問藥師',
+            },
+            {
+              title: '小花眼藥水',
+              productName: 'ロートリセb 目薬',
+              note: '粉紅色盒子。戴隱形眼鏡的人要買另一款，先問藥師',
+            },
+          ],
+        },
+        {
+          type: 'items',
+          heading: '零食',
+          hint: '5 樓唐吉訶德。含肉的泡麵不能帶回台灣',
+          shops: ['hanedaDonki'],
+          items: [
+            {
+              title: '森永 BAKE 起司磚',
+              productName: '森永 ベイク クリーミーチーズ',
+              note: '烤過的起司巧克力磚',
+            },
+            {
+              title: '小蝦腰果，市區約 650 日圓',
+              productName: '情熱価格 小エビとカシューナッツ',
+              note: '唐吉訶德自有品牌，甜甜鹹鹹',
+            },
+            {
+              title: '蜂蜜起司洋芋片，市區約 200 日圓',
+              productName: '情熱価格 キャニスターポテトチップス ハニーチーズ',
+              note: '唐吉訶德自有品牌，罐裝 150 公克',
             },
           ],
         },
@@ -178,17 +244,21 @@ export const day8: DayPlan = {
           type: 'items',
           heading: '小孩的',
           hint: '5 樓，價格是 2024 年的，以現場為準',
+          shops: ['hanedaHaikara', 'hanedaToys'],
           items: [
             {
               title: '吉伊卡哇機長鑰匙圈，440 日圓',
+              productName: '空港限定 ちいかわ ダイカットキーホルダー パイロット',
               note: 'HAIKARA，機場限定',
             },
             {
               title: '飛機磁鐵 3 個一組，990 日圓',
+              productName: '飛行機マグネット 3機種セット ANA JAL',
               note: 'HAIKARA，有 ANA 和 JAL',
             },
             {
               title: '機場積木 nanoblock，1,760 日圓',
+              productName: '博品館 nanoblock Hi! Airport',
               note: '博品館，10:00 才開。積木只有 4 公釐，要大人陪著拼',
             },
           ],
@@ -197,13 +267,16 @@ export const day8: DayPlan = {
           type: 'items',
           heading: '出境後再買',
           hint: '3 樓免稅店，自己提上飛機',
+          shops: ['tiatCentral'],
           items: [
             {
-              title: '酒',
-              note: '滿 18 歲，每人 1.5 公升以內免稅。出境後買，不用擔心在行李箱裡打破',
+              title: '酒，例如獺祭三割九分',
+              productName: '獺祭 純米大吟醸 磨き三割九分 720ml',
+              note: '安檢前的店賣 3,784 日圓，出境後可以比價。滿 18 歲，每人 1.5 公升以內免稅',
             },
             {
               title: 'ROYCE 生巧克力，約 1,125 日圓',
+              productName: 'ロイズ 生チョコレート オーレ',
               note: '要冷藏，結帳時問有沒有保冷袋，回家馬上冰',
             },
           ],

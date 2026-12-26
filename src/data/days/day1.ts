@@ -60,6 +60,7 @@ export const day1: DayPlan = {
       time: '12:45',
       title: 'Lawson、上廁所',
       summary: 'Airport Garden 2 樓，24 小時。買車上的水和零食',
+      place: 'gardenLawson',
     },
     {
       id: 'charter',
@@ -146,21 +147,18 @@ export const day1: DayPlan = {
           hint: '都在 Airport Garden，週六營業時間',
           items: [
             {
-              title: '五代目 花山うどん（1 樓）',
-              meta: '11:00－15:30',
-              note: '湯烏龍麵清淡，招牌是很寬的「鬼ひも川」。兒童餐未查到',
+              place: 'gardenUdon',
+              note: '1 樓，11:00－15:30。湯烏龍麵清淡，招牌是很寬的「鬼ひも川」。兒童餐未查到',
+            },
+            { place: 'gardenRamen', note: '1 樓，11:00－23:00。清爽湯頭的拉麵。兒童餐未查到' },
+            {
+              place: 'gardenLawson',
+              note: '2 樓，24 小時。趕時間就買飯糰、三明治，上車吃先問司機',
             },
             {
-              title: 'どうとんぼり神座（1 樓）',
-              meta: '11:00－23:00',
-              note: '清爽湯頭的拉麵。兒童餐未查到',
+              place: 'gardenBenikin',
+              note: '2 樓。草莓等水果糖葫蘆，小孩會喜歡。竹籤尖，不要在車上吃',
             },
-            {
-              title: 'Lawson（2 樓）',
-              meta: '24 小時',
-              note: '趕時間就買飯糰、三明治，上車吃先問司機',
-            },
-            { title: '紅金（2 樓）', note: '草莓等水果糖葫蘆，小孩會喜歡。竹籤尖，不要在車上吃' },
           ],
         },
       ],

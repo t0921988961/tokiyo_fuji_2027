@@ -5,6 +5,7 @@ import AppIcon from './AppIcon.vue'
 import InfoBadge from './InfoBadge.vue'
 import MapButton from './MapButton.vue'
 import PhoneText from './PhoneText.vue'
+import ShopLinks from './ShopLinks.vue'
 
 const props = defineProps<{ stop: Stop; current?: boolean }>()
 
@@ -17,7 +18,9 @@ const paymentLabels: Record<Payment, { label: string; tone: 'ok' | 'care' | 'war
 const panelId = useId()
 const expanded = ref(false)
 const payment = computed(() => props.stop.payment && paymentLabels[props.stop.payment])
-const hasMore = computed(() => Boolean(props.stop.details?.length || props.stop.links?.length))
+const hasMore = computed(() =>
+  Boolean(props.stop.details?.length || props.stop.shops?.length || props.stop.links?.length),
+)
 const hasBadges = computed(() => {
   const { pending, deadline, kid, cost, optional } = props.stop
   return Boolean(pending || deadline || kid || cost || optional || payment.value)
@@ -68,9 +71,10 @@ const hasBadges = computed(() => {
           </button>
         </div>
         <div v-if="hasMore" v-show="expanded" :id="panelId" class="stop__details">
-          <ul>
+          <ul v-if="stop.details" class="stop__list">
             <li v-for="detail in stop.details" :key="detail"><PhoneText :text="detail" /></li>
           </ul>
+          <ShopLinks v-if="stop.shops" :shops="stop.shops" class="stop__shops" />
           <p v-if="stop.links" class="stop__links">
             <a
               v-for="link in stop.links"
@@ -199,11 +203,15 @@ const hasBadges = computed(() => {
   border-top: 1px solid var(--color-line);
 }
 
-.stop__details ul {
+.stop__list {
   display: grid;
   gap: var(--space-2);
   padding-left: 1.2em;
   list-style: disc;
+}
+
+.stop__shops {
+  margin-top: var(--space-3);
 }
 
 .stop__links {

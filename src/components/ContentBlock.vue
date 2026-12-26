@@ -2,10 +2,15 @@
 import { places } from '@/data/places'
 import type { Block } from '@/types/trip'
 import InfoBadge from './InfoBadge.vue'
+import LinkButton from './LinkButton.vue'
 import MapButton from './MapButton.vue'
 import PhoneText from './PhoneText.vue'
+import ShopLinks from './ShopLinks.vue'
 
 defineProps<{ block: Block }>()
+
+const imageSearchUrl = (productName: string) =>
+  `https://search.yahoo.co.jp/image/search?p=${encodeURIComponent(productName)}`
 </script>
 
 <template>
@@ -28,11 +33,21 @@ defineProps<{ block: Block }>()
 
     <template v-else>
       <p v-if="block.hint" class="block__hint">{{ block.hint }}</p>
+      <ShopLinks v-if="block.shops" :shops="block.shops" class="block__shops" />
       <ul>
         <li v-for="item in block.items" :key="item.place ?? item.title" class="item">
           <b class="item__title">{{ item.title ?? (item.place && places[item.place].name) }}</b>
           <MapButton v-if="item.place" :place="item.place" compact />
+          <LinkButton
+            v-else-if="item.productName"
+            :href="imageSearchUrl(item.productName)"
+            icon="image"
+            compact
+            :aria-label="`看圖片：${item.title}`"
+            >圖片</LinkButton
+          >
           <span v-else-if="item.meta" class="item__meta">{{ item.meta }}</span>
+          <p v-if="item.productName" class="item__product" lang="ja">{{ item.productName }}</p>
           <div v-if="item.badges" class="item__badges">
             <InfoBadge v-for="badge in item.badges" :key="badge.label" :tone="badge.tone">{{
               badge.label
@@ -57,6 +72,10 @@ defineProps<{ block: Block }>()
 .block__hint {
   color: var(--color-muted);
   font-size: var(--text-sm);
+}
+
+.block__shops {
+  margin: var(--space-2) 0;
 }
 
 .callout {
@@ -123,6 +142,12 @@ defineProps<{ block: Block }>()
   color: var(--color-navy);
   font-weight: 700;
   text-align: right;
+}
+
+.item__product {
+  grid-column: 1 / -1;
+  color: var(--color-muted);
+  font-size: var(--text-sm);
 }
 
 .item__badges {
