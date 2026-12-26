@@ -1,3 +1,5 @@
+import type { Link } from '@/types/trip'
+
 export interface TripDocument {
   title: string
   note: string
@@ -39,4 +41,20 @@ export const documents: TripDocument[] = [
     pages: 2,
     size: '0.6 MB',
   },
+]
+
+/** 查於 2026/12/25－26 */
+export const infoSources: Link[] = [
+  { label: '水果罰則', url: 'https://japan-japan.com/zh-tw/bring-tw/tw-japanese-fruit-tw/' },
+  {
+    label: '防檢署案例',
+    url: 'https://www.aphia.gov.tw/theme_data.php?theme=NewInfoListWS&id=9931',
+  },
+  { label: '肉類罰則', url: 'https://supertaste.tvbs.com.tw/hot/358793' },
+  { label: '動物園付款', url: 'https://www.fujisafari.co.jp/faq/park/' },
+  { label: '纜車付款', url: 'https://www.mtfujiropeway.jp/faq/' },
+  { label: '巴士付款', url: 'https://bus.fujikyu.co.jp/fujitour/' },
+  { label: '紅線巴士延誤經驗', url: 'https://4travel.jp/dm_shisetsu/10000427' },
+  { label: '京葉線擁擠時段', url: 'https://www.mlit.go.jp/report/press/content/002015142.pdf' },
+  { label: '氣象廳', url: 'https://www.data.jma.go.jp/stats/etrn/index.php' },
 ]

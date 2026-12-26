@@ -7,7 +7,7 @@ const urlOf = (file: string) => `${import.meta.env.BASE_URL}pdf/${file}`
 </script>
 
 <template>
-  <ul>
+  <ul class="docs">
     <li v-for="item in items" :key="item.file" class="doc">
       <b class="doc__title">{{ item.title }}</b>
       <p>{{ item.note }}</p>
@@ -34,14 +34,18 @@ const urlOf = (file: string) => `${import.meta.env.BASE_URL}pdf/${file}`
 </template>
 
 <style scoped>
-.doc {
-  padding: var(--space-3) 0;
-  border-bottom: 1px solid var(--color-line);
+.docs {
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-surface);
 }
 
-.doc:last-child {
-  padding-bottom: 0;
-  border-bottom: 0;
+.doc {
+  padding: var(--space-4);
+}
+
+.doc + .doc {
+  border-top: 1px solid var(--color-line);
 }
 
 .doc__title {

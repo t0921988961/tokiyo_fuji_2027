@@ -8,6 +8,7 @@ const items: { name: string; to: string; label: string; icon: IconName }[] = [
   { name: 'todo', to: '/todo', label: '待辦', icon: 'check' },
   { name: 'charter', to: '/charter', label: '包車', icon: 'car' },
   { name: 'info', to: '/info', label: '實用資訊', icon: 'info' },
+  { name: 'pdf', to: '/pdf', label: 'PDF', icon: 'file' },
 ]
 
 const route = useRoute()
@@ -38,7 +39,7 @@ const current = computed(() => route.name)
   bottom: 0;
   left: 0;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   padding-bottom: env(safe-area-inset-bottom);
   border-top: 1px solid var(--color-line);
   background: var(--color-surface);

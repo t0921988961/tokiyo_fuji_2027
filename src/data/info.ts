@@ -1,4 +1,14 @@
-import type { Link, Section } from '@/types/trip'
+import type { Section } from '@/types/trip'
+
+/** 實用資訊的分類，id 會出現在網址 */
+export const infoGroups = [
+  { id: 'stay', label: '航班住宿' },
+  { id: 'prep', label: '出發準備' },
+  { id: 'road', label: '天氣路況' },
+  { id: 'return', label: '退稅回國' },
+] as const
+
+export type InfoGroupId = (typeof infoGroups)[number]['id']
 
 /** 每天天氣要準備什麼，順序是 Day 1 到 Day 8 */
 export const weatherAdvice = [
@@ -12,13 +22,13 @@ export const weatherAdvice = [
   '影響不大，雨都不大',
 ]
 
-export const infoSections: Section[] = [
+export const infoSections: (Section & { group: InfoGroupId })[] = [
   {
     id: 'flights',
+    group: 'stay',
     title: '航班',
     hint: '去程 07:15 起飛，回程 12:15 起飛',
     area: 'main',
-    openOnDesktop: true,
     blocks: [
       {
         type: 'items',
@@ -31,9 +41,9 @@ export const infoSections: Section[] = [
   },
   {
     id: 'hotels',
+    group: 'stay',
     title: '住宿',
-    area: 'main',
-    openOnDesktop: true,
+    area: 'side',
     blocks: [
       {
         type: 'items',
@@ -53,10 +63,10 @@ export const infoSections: Section[] = [
   },
   {
     id: 'cash',
+    group: 'prep',
     title: '哪些地方要用現金',
     hint: '動物園裡沒有 ATM，3/03 前先領好',
     area: 'side',
-    openOnDesktop: true,
     blocks: [
       {
         type: 'text',
@@ -80,8 +90,9 @@ export const infoSections: Section[] = [
   },
   {
     id: 'pack',
+    group: 'prep',
     title: '要帶的東西',
-    area: 'side',
+    area: 'main',
     blocks: [
       {
         type: 'items',
@@ -97,6 +108,7 @@ export const infoSections: Section[] = [
   },
   {
     id: 'customs',
+    group: 'return',
     title: '帶水果和伴手禮回台灣',
     hint: '新鮮水果不能帶',
     area: 'side',
@@ -123,9 +135,10 @@ export const infoSections: Section[] = [
   },
   {
     id: 'tax',
+    group: 'return',
     title: '退稅',
     hint: '先退稅再託運',
-    area: 'side',
+    area: 'main',
     blocks: [
       {
         type: 'steps',
@@ -142,9 +155,10 @@ export const infoSections: Section[] = [
   },
   {
     id: 'kid',
+    group: 'prep',
     title: '出發前先量小孩',
     hint: '身高、褲襠到腳底的長度',
-    area: 'side',
+    area: 'main',
     blocks: [
       {
         type: 'items',
@@ -157,6 +171,7 @@ export const infoSections: Section[] = [
   },
   {
     id: 'times',
+    group: 'road',
     title: '容易記錯的時間',
     area: 'side',
     blocks: [
@@ -171,19 +186,4 @@ export const infoSections: Section[] = [
       },
     ],
   },
-]
-
-export const infoSources: Link[] = [
-  { label: '水果罰則', url: 'https://japan-japan.com/zh-tw/bring-tw/tw-japanese-fruit-tw/' },
-  {
-    label: '防檢署案例',
-    url: 'https://www.aphia.gov.tw/theme_data.php?theme=NewInfoListWS&id=9931',
-  },
-  { label: '肉類罰則', url: 'https://supertaste.tvbs.com.tw/hot/358793' },
-  { label: '動物園付款', url: 'https://www.fujisafari.co.jp/faq/park/' },
-  { label: '纜車付款', url: 'https://www.mtfujiropeway.jp/faq/' },
-  { label: '巴士付款', url: 'https://bus.fujikyu.co.jp/fujitour/' },
-  { label: '紅線巴士延誤經驗', url: 'https://4travel.jp/dm_shisetsu/10000427' },
-  { label: '京葉線擁擠時段', url: 'https://www.mlit.go.jp/report/press/content/002015142.pdf' },
-  { label: '氣象廳', url: 'https://www.data.jma.go.jp/stats/etrn/index.php' },
 ]

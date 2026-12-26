@@ -13,16 +13,17 @@ npm run dev
 
 ## 要改內容時
 
-| 要改什麼                            | 改哪個檔案                           |
-| ----------------------------------- | ------------------------------------ |
-| 某一天的時間、說明、備案            | `src/data/days/day1.ts` 到 `day8.ts` |
-| 待辦（完成就把 `done` 改成 `true`） | `src/data/todos.ts`                  |
-| 包車費用                            | `src/data/charter.ts`                |
-| 塞車預估                            | `src/data/traffic.ts`                |
-| 現金、行李、退稅等                  | `src/data/info.ts`                   |
-| 地圖連結                            | `src/data/places.ts`                 |
-| 每天的標題、日期                    | `src/data/days/index.ts`             |
-| 顏色、字級、間距                    | `src/styles/tokens.css`              |
+| 要改什麼                                 | 改哪個檔案                           |
+| ---------------------------------------- | ------------------------------------ |
+| 某一天的時間、說明、備案                 | `src/data/days/day1.ts` 到 `day8.ts` |
+| 待辦（完成就把 `done` 改成 `true`）      | `src/data/todos.ts`                  |
+| 包車費用                                 | `src/data/charter.ts`                |
+| 塞車預估                                 | `src/data/traffic.ts`                |
+| 航班、住宿、現金、行李、退稅等，以及分類 | `src/data/info.ts`                   |
+| PDF 清單、資料來源                       | `src/data/documents.ts`              |
+| 地圖連結                                 | `src/data/places.ts`                 |
+| 每天的標題、日期                         | `src/data/days/index.ts`             |
+| 顏色、字級、間距                         | `src/styles/tokens.css`              |
 
 ## 原始 PDF
 
