@@ -14,7 +14,7 @@ export const daySummaries: DaySummary[] = [
     date: '2027-02-27',
     label: '2/27',
     weekday: '六',
-    title: '飛東京、水果攤、長崎公園',
+    title: '飛東京、買草莓、長崎公園',
     mustKnow: ['07:15 起飛', '長崎公園末班車 18:31'],
   },
   {
