@@ -100,7 +100,11 @@ export const day1: DayPlan = {
       kid: { level: 'care', label: '要牽好、穿暖' },
       cost: '免費',
       travel: { text: '16:46 搭 Red Line 巴士，13 號站上車、18 號站下車' },
-      details: ['湖邊沒有遮蔽，也沒有遊具', '巴士前一班 16:31，後一班 17:01'],
+      details: [
+        '地圖上附近沒有廁所，出飯店前先上',
+        '湖邊沒有遮蔽，也沒有遊具',
+        '巴士前一班 16:31，後一班 17:01',
+      ],
       links: [{ label: '拍攝點參考', url: 'https://www.instagram.com/p/DUFIKDOk9aH/' }],
     },
     {

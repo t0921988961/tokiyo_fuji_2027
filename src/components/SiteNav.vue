@@ -24,7 +24,7 @@ const items = computed<NavItem[]>(() => [
   { name: 'todo', to: '/todo', label: '待辦', icon: 'check' },
   { name: 'charter', to: '/charter', label: '包車', icon: 'car' },
   { name: 'info', to: '/info', label: '實用資訊', icon: 'info' },
-  { name: 'pdf', to: '/pdf', label: 'PDF', icon: 'file' },
+  { name: 'toilet', to: '/toilet', label: '廁所', icon: 'toilet' },
 ])
 
 const route = useRoute()

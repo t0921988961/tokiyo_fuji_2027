@@ -76,10 +76,17 @@ export const places = {
   hanedaUniqlo: { name: 'UNIQLO 出境區店', mapUrl: cid('2049321047102049813') },
   tiatCentral: { name: 'TIAT DUTY FREE CENTRAL', mapUrl: cid('6996089194970813172') },
   tokyoSouvenir: { name: 'TOKYO SOUVENIR SHOP NORTH', mapUrl: cid('3393328949095241230') },
-  toilets: {
-    name: '找附近的廁所',
-    mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E3%83%88%E3%82%A4%E3%83%AC',
-  },
+  toiletFruitStand: { name: '富士の店附近', mapUrl: cid('2186423766138573353') },
+  toiletRopeway: { name: '纜車、遊湖船', mapUrl: cid('11132068465903550040') },
+  toiletOishi: { name: '大石公園', mapUrl: cid('9437639940694010666') },
+  toiletKomuro: { name: '小室淺間神社、本町通', mapUrl: cid('16710265017910249584') },
+  toiletNenba: { name: '西湖 療癒之里 根場', mapUrl: cid('7483290352751083460') },
+  toiletFugaku: { name: '富岳風穴', mapUrl: cid('15537776427972329897') },
+  toiletHongu: { name: '北口本宮富士淺間神社', mapUrl: cid('16293059311525096116') },
+  toiletArayayama: { name: '新屋山神社', mapUrl: cid('13480564071330492966') },
+  toiletOshino: { name: '忍野八海', mapUrl: cid('13189576120850150706') },
+  toiletKaba: { name: '山中湖 KABA 河馬船', mapUrl: cid('8626476185647435834') },
+  toiletNagaike: { name: '山中湖 長池親水公園', mapUrl: cid('16062494854615272807') },
 } as const satisfies Record<string, { name: string; mapUrl: string }>
 
 export type PlaceId = keyof typeof places

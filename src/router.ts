@@ -7,6 +7,7 @@ import DocumentsView from '@/views/DocumentsView.vue'
 import InfoView from '@/views/InfoView.vue'
 import OverviewView from '@/views/OverviewView.vue'
 import TodoView from '@/views/TodoView.vue'
+import ToiletView from '@/views/ToiletView.vue'
 
 /** 旅行期間直接看當天，其他時間先看總覽 */
 const toHome = () => {
@@ -34,6 +35,7 @@ export const router = createRouter({
       component: InfoView,
       props: (route) => ({ group: route.params.group || infoGroups[0].id }),
     },
+    { path: '/toilet', name: 'toilet', component: ToiletView },
     { path: '/pdf', name: 'pdf', component: DocumentsView },
     { path: '/:pathMatch(.*)*', redirect: toHome },
   ],

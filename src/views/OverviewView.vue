@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import AppIcon from '@/components/AppIcon.vue'
 import { getDaysToGo, getToday } from '@/composables/useTripToday'
 import { dayPlans, daySummaries } from '@/data/days'
 import { places } from '@/data/places'
@@ -39,6 +40,7 @@ const highlights = [
     <p class="lead">
       {{ first.label }}（{{ first.weekday }}）到 {{ last.label }}（{{ last.weekday }}）
       <b class="lead__status">{{ status }}</b>
+      <RouterLink class="lead__pdf" to="/pdf"><AppIcon name="file" />PDF 下載</RouterLink>
     </p>
     <section class="highlights">
       <h2 class="highlights__title">出發前先看</h2>
@@ -91,8 +93,18 @@ const highlights = [
   color: var(--color-navy);
 }
 
+.lead__pdf {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--tap);
+  margin-left: auto;
+  color: var(--color-link);
+  font-weight: 600;
+}
+
 .highlights {
-  margin-top: var(--space-5);
+  margin-top: var(--space-3);
   padding: var(--space-4);
   border-radius: var(--radius);
   background: var(--color-care-bg);

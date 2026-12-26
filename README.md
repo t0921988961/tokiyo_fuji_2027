@@ -21,6 +21,7 @@ npm run dev
 | 包車收據圖片（先遮住姓名和手機再放）     | `public/images/`                     |
 | 塞車預估                                 | `src/data/traffic.ts`                |
 | 航班、住宿、現金、行李、退稅等，以及分類 | `src/data/info.ts`                   |
+| 各景點旁的廁所                           | `src/data/toilets.ts`                |
 | PDF 清單、資料來源                       | `src/data/documents.ts`              |
 | 地圖連結                                 | `src/data/places.ts`                 |
 | 每天的標題、日期                         | `src/data/days/index.ts`             |
