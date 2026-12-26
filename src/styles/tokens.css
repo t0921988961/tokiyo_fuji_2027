@@ -1,0 +1,39 @@
+/* 顏色固定一種意思：藍＝可以點，紅＝錯過會出事，黃＝要留意，綠＝沒問題 */
+:root {
+  --color-navy: #1b3a5c;
+  --color-link: #1f5f9e;
+  --color-text: #1d2733;
+  --color-muted: #55626f;
+  --color-page: #f3f6f9;
+  --color-surface: #fff;
+  --color-soft: #eaf0f6;
+  --color-line: #cfd9e4;
+
+  --color-ok: #1c6b3a;
+  --color-ok-bg: #dcefe1;
+  --color-care: #6b4e00;
+  --color-care-bg: #fff0b8;
+  --color-warn: #b3261e;
+  --color-warn-bg: #fdeceb;
+  --color-accent: #ffd966;
+
+  --rain-light: #9cc3e6;
+  --rain-heavy: #1f5f9e;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.5rem;
+
+  --radius: 12px;
+  --radius-sm: 8px;
+  --tap: 44px;
+  --nav-height: 60px;
+}
