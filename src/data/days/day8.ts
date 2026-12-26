@@ -24,7 +24,10 @@ export const day8: DayPlan = {
       summary: '液體、點心、藥妝先買，約 50 分鐘',
       place: 'edoKoji',
       details: [
-        '店家看下面的「託運前買」',
+        '4 樓 Edo食賓館買點心：砂糖奶油樹、小熊東京香蕉、虎屋羊羹',
+        '5 樓唐吉訶德買藥妝和零食：蒸氣眼罩、穴位貼布、眼藥水',
+        '5 樓 HAIKARA 買小孩的：吉伊卡哇機長鑰匙圈',
+        '價格和更多推薦看下面的「推薦買什麼」',
         '行李箱先不要託運，分兩組輪流顧行李、輪流逛',
         '同一家店滿 5,000 日圓（未稅）才能退稅，結帳時要出示護照',
       ],
@@ -103,6 +106,110 @@ export const day8: DayPlan = {
     },
   ],
   sections: [
+    {
+      id: 'picks',
+      title: '推薦買什麼',
+      hint: '點心、藥妝、小孩的禮物，附價格',
+      area: 'main',
+      openOnDesktop: true,
+      shortcut: '買什麼',
+      blocks: [
+        {
+          type: 'text',
+          tone: 'plain',
+          heading: '先買重的、液體和藥妝',
+          text: '下面的點心安檢前、出境後都有賣。行李箱塞不下或時間不夠，點心可以出境後再買。',
+        },
+        {
+          type: 'items',
+          heading: '點心',
+          hint: '先到 4 樓 Edo食賓館找。含稅價，2026 年 12 月查',
+          items: [
+            {
+              title: '砂糖奶油樹，14 個 1,350 日圓',
+              note: '羽田官網人氣第 1 名。穀物酥餅夾白巧克力，單片包裝，適合分送同事',
+            },
+            {
+              title: '小熊東京香蕉，8 個 1,404 日圓',
+              note: '羽田機場版，蜂蜜香蕉口味，小孩會喜歡。蛋糕類放不久，買之前看有效日期',
+            },
+            {
+              title: '虎屋羊羹，7 條 2,484 日圓',
+              note: '機場限定包裝，約可放 8 個月，適合送長輩。放託運比較保險',
+            },
+            {
+              title: '羽雲銅鑼燒，5 個 1,296 日圓',
+              note: '羽田限定，雲朵圖案。約可放 12 天，回家先吃',
+            },
+            {
+              title: 'YOKU MOKU 雪茄蛋捲，20 根 1,998 日圓',
+              note: '約可放 40 天。30 根 2,970 日圓',
+            },
+            {
+              title: '東京牛奶起司工房餅乾，9 片 1,458 日圓',
+              note: '鹽味卡芒貝爾起司口味，喜歡鹹甜的選這個',
+            },
+          ],
+        },
+        {
+          type: 'items',
+          heading: '藥妝和零食',
+          hint: '5 樓唐吉訶德、4 樓 Air BicCamera。機場店比較小，不一定每樣都有',
+          items: [
+            {
+              title: '旅行後用得到',
+              note: '花王蒸氣眼罩、ROIHI-TSUBOKO 穴位貼布、休足貼片',
+            },
+            {
+              title: '常備藥',
+              note: '合利他命 EX PLUS、EVE 止痛藥、小花眼藥水。帶回台灣每種最多 12 盒，全部合計 36 盒',
+            },
+            {
+              title: '保養',
+              note: '毛穴撫子米精華面膜、DHC 護唇膏',
+            },
+            {
+              title: '零食',
+              note: '森永 BAKE 起司磚、小蝦腰果、情熱價格蜂蜜起司洋芋片。含肉的泡麵不能帶回台灣',
+            },
+          ],
+        },
+        {
+          type: 'items',
+          heading: '小孩的',
+          hint: '5 樓，價格是 2024 年的，以現場為準',
+          items: [
+            {
+              title: '吉伊卡哇機長鑰匙圈，440 日圓',
+              note: 'HAIKARA，機場限定',
+            },
+            {
+              title: '飛機磁鐵 3 個一組，990 日圓',
+              note: 'HAIKARA，有 ANA 和 JAL',
+            },
+            {
+              title: '機場積木 nanoblock，1,760 日圓',
+              note: '博品館，10:00 才開。積木只有 4 公釐，要大人陪著拼',
+            },
+          ],
+        },
+        {
+          type: 'items',
+          heading: '出境後再買',
+          hint: '3 樓免稅店，自己提上飛機',
+          items: [
+            {
+              title: '酒',
+              note: '滿 18 歲，每人 1.5 公升以內免稅。出境後買，不用擔心在行李箱裡打破',
+            },
+            {
+              title: 'ROYCE 生巧克力，約 1,125 日圓',
+              note: '要冷藏，結帳時問有沒有保冷袋，回家馬上冰',
+            },
+          ],
+        },
+      ],
+    },
     {
       id: 'before-bags',
       title: '託運前買：4 樓、5 樓',
@@ -193,7 +300,6 @@ export const day8: DayPlan = {
       hint: '不用改，機場都在室內',
       area: 'side',
       openOnDesktop: true,
-      shortcut: '雨天備案',
       blocks: [{ type: 'text', text: '機場都在室內。雨天計程車比較難叫，前一晚請飯店先預約。' }],
     },
     {
@@ -229,6 +335,10 @@ export const day8: DayPlan = {
       label: '江戶小路與展望台',
       url: 'https://tabichannel.com/article/928/haneda_international_terminal',
     },
+    { label: '羽田機場人氣商品', url: 'https://tokyo-haneda.com/goods/search.html' },
+    { label: '唐吉訶德推薦 40 樣', url: 'https://www.funliday.com/posts/donki-best40/' },
+    { label: '第 3 航廈伴手禮', url: 'https://thegate12.com/jp/article/771' },
+    { label: '藥品限量', url: 'https://www.fda.gov.tw/TC/siteListContent.aspx?id=51607' },
     { label: '羽田機場商店', url: 'https://tokyo-haneda.com/shop_and_dine/search_s.html' },
     { label: '羽田機場免稅店', url: 'https://tokyo-haneda.com/shop_and_dine/search_df.html' },
     { label: '氣象廳', url: 'https://www.data.jma.go.jp/stats/etrn/index.php' },
