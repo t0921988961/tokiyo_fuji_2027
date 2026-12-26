@@ -231,6 +231,10 @@ export const infoSections: (Section & { group: InfoGroupId })[] = [
             title: '先退稅再託運',
             text: '行李一託運就不能再辦。帶著全部退稅商品，先到出境大廳的機器掃護照，再去櫃台報到',
           },
+          {
+            title: '出境後領現金',
+            text: '羽田 3 樓安檢後有退稅機，掃護照領日圓。有些店不能在這裡領，買的時候先問',
+          },
         ],
       },
     ],

@@ -123,8 +123,8 @@ export const trafficLegs: TrafficLeg[] = [
   {
     day: 8,
     route: '飯店 → 羽田',
-    depart: '09:00',
-    duration: '28－45 分',
+    depart: '08:30',
+    duration: '28－50 分',
     level: 'slow',
     note: '前後半小時差不多',
   },

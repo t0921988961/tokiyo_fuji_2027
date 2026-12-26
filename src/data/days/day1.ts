@@ -14,15 +14,14 @@ export const day1: DayPlan = {
   stops: [
     {
       id: 'to-airport',
-      time: '03:00',
+      time: '04:00',
       title: '出發去松山機場第 1 航廈',
       summary: '計程車，兩台各自出發',
       place: 'songshanT1',
-      pending: '機場 05:00 才開門，要不要晚點出發',
     },
     {
       id: 'self-check-in',
-      time: '04:00',
+      time: '05:00',
       title: '自助報到',
       summary: '機場 05:00 開門，太早到要在外面等',
       deadline: '06:35 停止報到',
