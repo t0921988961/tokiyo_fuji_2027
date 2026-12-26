@@ -87,7 +87,7 @@ const money = (amount: number) => `$${Math.round(amount).toLocaleString('en-US')
   padding: var(--space-4);
   border-radius: var(--radius);
   background: var(--color-navy);
-  color: #fff;
+  color: var(--color-on-navy);
 }
 
 .share__amount {
@@ -95,7 +95,7 @@ const money = (amount: number) => `$${Math.round(amount).toLocaleString('en-US')
   grid-column: 2;
   align-self: center;
   color: var(--color-accent);
-  font-size: 1.75rem;
+  font-size: var(--text-2xl);
   line-height: 1.2;
 }
 
@@ -107,6 +107,7 @@ const money = (amount: number) => `$${Math.round(amount).toLocaleString('en-US')
   border: 1px solid var(--color-line);
   border-radius: var(--radius);
   background: var(--color-surface);
+  box-shadow: var(--shadow);
 }
 
 .card--padded {

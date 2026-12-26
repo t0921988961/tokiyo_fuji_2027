@@ -1,19 +1,25 @@
 import { createRouter, createWebHashHistory } from 'vue-router'
-import { getDefaultDay } from '@/composables/useTripToday'
+import { getToday, lastViewedDay } from '@/composables/useTripToday'
 import { infoGroups } from '@/data/info'
 import CharterView from '@/views/CharterView.vue'
 import DayView from '@/views/DayView.vue'
 import DocumentsView from '@/views/DocumentsView.vue'
 import InfoView from '@/views/InfoView.vue'
+import OverviewView from '@/views/OverviewView.vue'
 import TodoView from '@/views/TodoView.vue'
 
-const toDefaultDay = () => ({ name: 'day', params: { day: getDefaultDay() } })
+/** 旅行期間直接看當天，其他時間先看總覽 */
+const toHome = () => {
+  const today = getToday()
+  return today ? { name: 'day', params: { day: today.day } } : { name: 'overview' }
+}
 
 export const router = createRouter({
   // GitHub Pages 沒有轉址功能，網址用 # 才能重新整理和直接分享某一天
   history: createWebHashHistory(),
   routes: [
-    { path: '/', redirect: toDefaultDay },
+    { path: '/', redirect: toHome },
+    { path: '/overview', name: 'overview', component: OverviewView },
     {
       path: '/day/:day([1-8])',
       name: 'day',
@@ -29,7 +35,11 @@ export const router = createRouter({
       props: (route) => ({ group: route.params.group || infoGroups[0].id }),
     },
     { path: '/pdf', name: 'pdf', component: DocumentsView },
-    { path: '/:pathMatch(.*)*', redirect: toDefaultDay },
+    { path: '/:pathMatch(.*)*', redirect: toHome },
   ],
   scrollBehavior: (_to, _from, saved) => saved ?? { top: 0 },
+})
+
+router.afterEach((to) => {
+  if (to.name === 'day') lastViewedDay.value = Number(to.params.day)
 })

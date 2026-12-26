@@ -1,7 +1,10 @@
 <script setup lang="ts">
+import { getToday } from '@/composables/useTripToday'
 import { daySummaries } from '@/data/days'
 
 defineProps<{ current: number }>()
+
+const today = getToday()?.day
 </script>
 
 <template>
@@ -16,7 +19,7 @@ defineProps<{ current: number }>()
       :aria-label="`Day ${item.day}，${item.label} 星期${item.weekday}，${item.title}`"
     >
       <span class="picker__date">{{ item.label }}</span>
-      <span class="picker__weekday">{{ item.weekday }}</span>
+      <span class="picker__weekday">{{ item.day === today ? '今天' : item.weekday }}</span>
       <span class="picker__title">{{ item.title }}</span>
     </RouterLink>
   </nav>
@@ -59,7 +62,7 @@ defineProps<{ current: number }>()
 
 .picker__item--active {
   background: var(--color-navy);
-  color: #fff;
+  color: var(--color-on-navy);
 }
 
 @media (hover: hover) {

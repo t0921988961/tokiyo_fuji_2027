@@ -32,7 +32,7 @@ const target = computed(() => places[props.place])
   border: 1px solid var(--color-link);
   border-radius: var(--radius-sm);
   background: var(--color-link);
-  color: #fff;
+  color: var(--color-on-navy);
   font-weight: 700;
   text-decoration: none;
   white-space: nowrap;
@@ -48,7 +48,7 @@ const target = computed(() => places[props.place])
   .map:hover {
     border-color: var(--color-navy);
     background: var(--color-navy);
-    color: #fff;
+    color: var(--color-on-navy);
   }
 }
 </style>

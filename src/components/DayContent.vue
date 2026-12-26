@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useMediaQuery } from '@/composables/useMediaQuery'
+import { findCurrentStop, getToday, useNow } from '@/composables/useTripToday'
 import { places } from '@/data/places'
 import { trafficLegs } from '@/data/traffic'
 import type { DayPlan, DaySummary } from '@/types/trip'
+import DayPager from './DayPager.vue'
 import FoldSection from './FoldSection.vue'
 import LinkList from './LinkList.vue'
 import MapButton from './MapButton.vue'
@@ -15,6 +17,12 @@ import WeatherHistory from './WeatherHistory.vue'
 const props = defineProps<{ summary: DaySummary; plan: DayPlan }>()
 
 const isDesktop = useMediaQuery('(min-width: 1100px)')
+const now = useNow()
+const currentStop = computed(() =>
+  getToday(now.value)?.day === props.plan.day
+    ? findCurrentStop(props.plan.stops, now.value)
+    : undefined,
+)
 const mainSections = computed(() => props.plan.sections.filter((item) => item.area === 'main'))
 const sideSections = computed(() => props.plan.sections.filter((item) => item.area === 'side'))
 const traffic = computed(() => trafficLegs.filter((leg) => leg.day === props.plan.day))
@@ -28,16 +36,18 @@ const weatherHint = computed(() => {
   return `過去 10 年${years ? `有 ${years} 年` : '都沒'}下雨，${low} 到 ${high} 度`
 })
 const shortcuts = computed(() => [
+  ...(currentStop.value ? [{ id: 'now', label: '跳到現在' }] : []),
+  ...(props.plan.hotel ? [{ id: 'hotel', label: '今晚住宿' }] : []),
   ...props.plan.sections.flatMap(({ id, shortcut }) => (shortcut ? [{ id, label: shortcut }] : [])),
   { id: 'weather', label: '天氣' },
 ])
 
-function openSection(id: string) {
-  const section = document.getElementById(id)
-  if (!(section instanceof HTMLDetailsElement)) return
-  section.open = true
-  section.scrollIntoView()
-  section.querySelector('summary')?.focus({ preventScroll: true })
+function jumpTo(id: string) {
+  const target = document.getElementById(id)
+  if (!target) return
+  if (target instanceof HTMLDetailsElement) target.open = true
+  target.scrollIntoView()
+  target.querySelector<HTMLElement>('summary, a, button')?.focus({ preventScroll: true })
 }
 </script>
 
@@ -49,16 +59,11 @@ function openSection(id: string) {
           Day {{ summary.day }}，{{ summary.label }}（{{ summary.weekday }}）
         </p>
         <h1 class="hero__title">{{ summary.title }}</h1>
-        <ul class="hero__alerts">
-          <li v-for="alert in plan.alerts" :key="alert">{{ alert }}</li>
-        </ul>
-        <div v-if="plan.hotel" class="hotel">
-          <p>
-            <span class="hotel__label">今晚住</span>
-            <b>{{ places[plan.hotel.place].name }}</b>
-            <span class="hotel__note">{{ plan.hotel.note }}</span>
-          </p>
-          <MapButton :place="plan.hotel.place" compact />
+        <div class="alerts">
+          <p class="alerts__title">這天要注意</p>
+          <ul class="alerts__list">
+            <li v-for="alert in plan.alerts" :key="alert">{{ alert }}</li>
+          </ul>
         </div>
         <div v-if="!isDesktop" class="shortcuts">
           <button
@@ -66,7 +71,7 @@ function openSection(id: string) {
             :key="item.id"
             type="button"
             class="shortcuts__button"
-            @click="openSection(item.id)"
+            @click="jumpTo(item.id)"
           >
             {{ item.label }}
           </button>
@@ -74,7 +79,12 @@ function openSection(id: string) {
       </header>
 
       <ol class="stops">
-        <StopCard v-for="stop in plan.stops" :key="stop.id" :stop="stop" />
+        <StopCard
+          v-for="stop in plan.stops"
+          :key="stop.id"
+          :stop="stop"
+          :current="stop.id === currentStop"
+        />
       </ol>
 
       <div v-if="plan.notes.length" class="note">
@@ -93,7 +103,15 @@ function openSection(id: string) {
       </div>
     </div>
 
-    <aside class="day__sections" aria-label="備案與補充">
+    <aside class="day__sections" aria-label="住宿、備案與補充">
+      <div v-if="plan.hotel" id="hotel" class="hotel">
+        <div>
+          <p class="hotel__label">今晚住</p>
+          <p class="hotel__name">{{ places[plan.hotel.place].name }}</p>
+          <p class="hotel__note">{{ plan.hotel.note }}</p>
+        </div>
+        <MapButton :place="plan.hotel.place" compact />
+      </div>
       <SectionFold
         v-for="section in sideSections"
         :key="section.id"
@@ -110,6 +128,8 @@ function openSection(id: string) {
         <LinkList :links="plan.sources" />
       </FoldSection>
     </aside>
+
+    <DayPager class="day__pager" :day="plan.day" />
   </div>
 </template>
 
@@ -117,7 +137,7 @@ function openSection(id: string) {
 .day {
   display: grid;
   gap: var(--space-5);
-  padding-top: var(--space-4);
+  padding-top: var(--space-5);
 }
 
 .day__main {
@@ -126,23 +146,62 @@ function openSection(id: string) {
 
 .hero__date {
   color: var(--color-muted);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .hero__title {
-  font-size: var(--text-xl);
+  font-size: var(--text-2xl);
 }
 
-.hero__alerts {
-  display: grid;
-  gap: var(--space-1);
-  margin-top: var(--space-3);
-  padding: var(--space-3) var(--space-4) var(--space-3) calc(var(--space-4) + 1.1em);
-  border-radius: var(--radius);
+.alerts {
+  margin-top: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border-left: 4px solid var(--color-warn);
+  border-radius: var(--radius-sm);
   background: var(--color-warn-bg);
+}
+
+.alerts__title {
   color: var(--color-warn);
-  font-weight: 700;
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.alerts__list {
+  display: grid;
+  gap: 2px;
+  padding-left: 1.1em;
+  font-weight: 600;
   list-style: disc;
+}
+
+.alerts__list li::marker {
+  color: var(--color-warn);
+}
+
+.shortcuts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(78px, 1fr));
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+.shortcuts__button {
+  min-height: var(--tap);
+  padding: 0;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-link);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.stops {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
 }
 
 .hotel {
@@ -150,45 +209,25 @@ function openSection(id: string) {
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
-  margin-top: var(--space-3);
-  padding: var(--space-3) var(--space-4);
+  padding: var(--space-4);
   border: 1px solid var(--color-line);
   border-radius: var(--radius);
   background: var(--color-surface);
+  box-shadow: var(--shadow);
+  scroll-margin-top: 84px;
 }
 
-.hotel__label {
-  margin-right: var(--space-2);
-  color: var(--color-muted);
-}
-
+.hotel__label,
 .hotel__note {
-  display: block;
   color: var(--color-muted);
   font-size: var(--text-sm);
 }
 
-.shortcuts {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
-  gap: var(--space-2);
-  margin-top: var(--space-3);
-}
-
-.shortcuts__button {
-  min-height: var(--tap);
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-sm);
-  background: var(--color-surface);
-  color: var(--color-link);
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.stops {
-  display: grid;
-  gap: var(--space-4);
-  margin-top: var(--space-5);
+.hotel__name {
+  color: var(--color-navy);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  line-height: 1.4;
 }
 
 .note {
@@ -215,11 +254,19 @@ function openSection(id: string) {
   .day {
     padding-top: 0;
   }
+
+  .stops {
+    gap: var(--space-4);
+  }
 }
 
 @media (min-width: 1100px) {
   .day {
     grid-template-columns: minmax(0, 1fr) 340px;
+  }
+
+  .day__pager {
+    grid-column: 1 / -1;
   }
 }
 </style>

@@ -42,6 +42,7 @@ const urlOf = (file: string) => `${import.meta.env.BASE_URL}pdf/${file}`
   border: 1px solid var(--color-line);
   border-radius: var(--radius);
   background: var(--color-surface);
+  box-shadow: var(--shadow);
 }
 
 .doc {
@@ -84,6 +85,6 @@ const urlOf = (file: string) => `${import.meta.env.BASE_URL}pdf/${file}`
 
 .doc__button--main {
   background: var(--color-link);
-  color: #fff;
+  color: var(--color-on-navy);
 }
 </style>

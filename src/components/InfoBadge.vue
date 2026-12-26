@@ -8,16 +8,14 @@ defineProps<{ tone: 'ok' | 'care' | 'warn' | 'plain' }>()
 
 <style scoped>
 .badge {
-  display: inline-block;
-  padding: 2px 10px;
-  border-radius: 6px;
   font-size: var(--text-sm);
-  font-weight: 700;
+  font-weight: 600;
 }
 
-.badge--ok {
-  background: var(--color-ok-bg);
-  color: var(--color-ok);
+.badge--care,
+.badge--warn {
+  padding: 3px 10px;
+  border-radius: 6px;
 }
 
 .badge--care {
@@ -30,9 +28,16 @@ defineProps<{ tone: 'ok' | 'care' | 'warn' | 'plain' }>()
   color: var(--color-warn);
 }
 
+.badge--ok {
+  color: var(--color-ok);
+}
+
+.badge--ok::before {
+  content: '✓ ';
+}
+
 .badge--plain {
-  background: var(--color-soft);
-  color: var(--color-text);
+  color: var(--color-muted);
   font-weight: 400;
 }
 </style>

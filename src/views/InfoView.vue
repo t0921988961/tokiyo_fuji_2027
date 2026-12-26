@@ -77,7 +77,7 @@ const sideSections = computed(() => sectionsIn('side'))
 
 .groups__item--active {
   background: var(--color-navy);
-  color: #fff;
+  color: var(--color-on-navy);
 }
 
 @media (hover: hover) {

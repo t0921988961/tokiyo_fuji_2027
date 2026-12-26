@@ -24,6 +24,7 @@ defineProps<{ title: string; hint?: string; open?: boolean }>()
   border: 1px solid var(--color-line);
   border-radius: var(--radius);
   background: var(--color-surface);
+  box-shadow: var(--shadow);
 }
 
 .fold__summary {

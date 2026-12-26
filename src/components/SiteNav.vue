@@ -1,15 +1,31 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
+import { getToday, lastViewedDay } from '@/composables/useTripToday'
 import AppIcon, { type IconName } from './AppIcon.vue'
 
-const items: { name: string; to: string; label: string; icon: IconName }[] = [
-  { name: 'day', to: '/', label: '每日', icon: 'calendar' },
+interface NavItem {
+  name: string
+  to: string
+  label: string
+  icon: IconName
+  /** 手機的總覽放在最上面那一列 */
+  desktopOnly?: boolean
+}
+
+const items = computed<NavItem[]>(() => [
+  { name: 'overview', to: '/overview', label: '總覽', icon: 'list', desktopOnly: true },
+  {
+    name: 'day',
+    to: `/day/${lastViewedDay.value ?? getToday()?.day ?? 1}`,
+    label: '每日',
+    icon: 'calendar',
+  },
   { name: 'todo', to: '/todo', label: '待辦', icon: 'check' },
   { name: 'charter', to: '/charter', label: '包車', icon: 'car' },
   { name: 'info', to: '/info', label: '實用資訊', icon: 'info' },
   { name: 'pdf', to: '/pdf', label: 'PDF', icon: 'file' },
-]
+])
 
 const route = useRoute()
 const current = computed(() => route.name)
@@ -22,7 +38,10 @@ const current = computed(() => route.name)
       :key="item.name"
       :to="item.to"
       class="nav__item"
-      :class="{ 'nav__item--active': current === item.name }"
+      :class="{
+        'nav__item--active': current === item.name,
+        'nav__item--desktop': item.desktopOnly,
+      }"
       :aria-current="current === item.name ? 'page' : undefined"
     >
       <AppIcon :name="item.icon" />
@@ -58,6 +77,10 @@ const current = computed(() => route.name)
   text-decoration: none;
 }
 
+.nav__item--desktop {
+  display: none;
+}
+
 .nav__item--active {
   box-shadow: inset 0 3px 0 var(--color-navy);
   color: var(--color-navy);
@@ -78,17 +101,18 @@ const current = computed(() => route.name)
   }
 
   .nav__item {
+    display: flex;
     flex-direction: row;
     gap: var(--space-2);
     min-height: 52px;
-    padding: 0 var(--space-4);
-    color: #dbe7f3;
+    padding: 0 var(--space-3);
+    color: var(--color-on-navy-muted);
     font-size: var(--text-md);
   }
 
   .nav__item--active {
     box-shadow: inset 0 -4px 0 var(--color-accent);
-    color: #fff;
+    color: var(--color-on-navy);
   }
 
   .nav__item:focus-visible {

@@ -3,6 +3,7 @@ import { places } from '@/data/places'
 import type { Block } from '@/types/trip'
 import InfoBadge from './InfoBadge.vue'
 import MapButton from './MapButton.vue'
+import PhoneText from './PhoneText.vue'
 
 defineProps<{ block: Block }>()
 </script>
@@ -15,13 +16,13 @@ defineProps<{ block: Block }>()
 
     <p v-if="block.type === 'text'" :class="block.tone && ['callout', `callout--${block.tone}`]">
       <b v-if="block.heading" class="callout__title">{{ block.heading }}</b>
-      {{ block.text }}
+      <PhoneText :text="block.text" />
     </p>
 
     <ol v-else-if="block.type === 'steps'" class="steps">
       <li v-for="step in block.items" :key="step.title">
         <b>{{ step.title }}</b>
-        <p>{{ step.text }}</p>
+        <p><PhoneText :text="step.text" /></p>
       </li>
     </ol>
 
@@ -37,7 +38,7 @@ defineProps<{ block: Block }>()
               badge.label
             }}</InfoBadge>
           </div>
-          <p v-if="item.note" class="item__note">{{ item.note }}</p>
+          <p v-if="item.note" class="item__note"><PhoneText :text="item.note" /></p>
         </li>
       </ul>
     </template>

@@ -60,7 +60,7 @@ const level = (rain: number) => (rain >= HEAVY ? 'heavy' : rain >= RAINY ? 'ligh
 
 .years__cell--heavy {
   background: var(--rain-heavy);
-  color: #fff;
+  color: var(--color-on-navy);
 }
 
 .extra {
