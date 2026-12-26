@@ -19,6 +19,7 @@ export const places = {
   thomasLand: { name: 'Thomas Land 湯瑪士樂園', mapUrl: cid('11915021173652775287') },
   ovoStore: { name: '(OvO) Store', mapUrl: cid('17113347775657000256') },
   kinuya: { name: '絹屋商店', mapUrl: cid('5851188544151199361') },
+  kikyouya: { name: '桔梗屋東治郎 富士吉田店', mapUrl: cid('7408245907619220857') },
   mizuhodo: { name: '富士みずほ堂', mapUrl: cid('15006147400528592793') },
   radarDome: { name: '富士山雷達巨蛋館', mapUrl: cid('13018966171804960112') },
   kipokipo: { name: 'キポキポ 木製遊樂場', mapUrl: cid('16117823142322845628') },

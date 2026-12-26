@@ -8,6 +8,7 @@ import {
   payments,
   riderGroups,
   totalPrice,
+  vehicle,
 } from '@/data/charter'
 
 const money = (amount: number) => `$${Math.round(amount).toLocaleString('en-US')}`
@@ -37,8 +38,9 @@ const money = (amount: number) => `$${Math.round(amount).toLocaleString('en-US')
             <b class="row__amount">每人 {{ money(day.price / day.riders) }}</b>
             <span class="row__note"
               >{{ day.route }}，{{ day.hours }} 小時。{{ money(day.price) }} ÷
-              {{ day.riders }} 人</span
+              {{ day.riders }} 人。28 吋行李 {{ day.luggage }} 個</span
             >
+            <span v-if="day.note" class="row__note">{{ day.note }}</span>
           </li>
           <li class="row">
             <b>合計</b>
@@ -55,6 +57,14 @@ const money = (amount: number) => `$${Math.round(amount).toLocaleString('en-US')
             <b>{{ payment.when }}</b>
             <b class="row__amount">{{ money(payment.amount) }}</b>
             <span class="row__note">{{ payment.note }}</span>
+          </li>
+        </ul>
+
+        <h2 class="page__heading">車輛和司機</h2>
+        <ul class="card">
+          <li v-for="item in vehicle" :key="item.title" class="row">
+            <b>{{ item.title }}</b>
+            <span class="row__note">{{ item.note }}</span>
           </li>
         </ul>
 

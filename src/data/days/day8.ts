@@ -2,7 +2,11 @@ import type { DayPlan } from '@/types/trip'
 
 export const day8: DayPlan = {
   day: 8,
-  alerts: ['09:00 退房，7 人要叫 2 台計程車', '先退稅再託運行李', '新鮮水果上飛機前吃完'],
+  alerts: [
+    '09:00 退房，7 人要叫 2 台計程車',
+    '先退稅再託運行李，12:15 起飛',
+    '新鮮水果上飛機前吃完',
+  ],
   stops: [
     {
       id: 'checkout',

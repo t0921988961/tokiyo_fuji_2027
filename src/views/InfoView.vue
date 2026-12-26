@@ -28,15 +28,12 @@ const sideSections = computed(() => sectionsIn('side'))
         >{{ item.label }}</RouterLink
       >
     </nav>
-    <div class="page__columns">
+    <div class="page__columns" :class="{ 'page__columns--single': !sideSections.length }">
       <div class="folds">
         <SectionFold v-for="section in mainSections" :key="section.id" :section="section" open />
-        <FoldSection v-if="group === 'road'" title="8 天天氣" hint="過去 10 年同一天的紀錄" open>
+        <FoldSection v-if="group === 'weather'" title="8 天天氣" hint="過去 10 年同一天的紀錄" open>
           <WeatherOverview />
         </FoldSection>
-      </div>
-      <div class="folds">
-        <SectionFold v-for="section in sideSections" :key="section.id" :section="section" open />
         <FoldSection
           v-if="group === 'road'"
           title="路上塞不塞"
@@ -45,6 +42,9 @@ const sideSections = computed(() => sectionsIn('side'))
         >
           <TrafficOverview />
         </FoldSection>
+      </div>
+      <div v-if="sideSections.length" class="folds">
+        <SectionFold v-for="section in sideSections" :key="section.id" :section="section" open />
       </div>
     </div>
   </div>
@@ -56,7 +56,8 @@ const sideSections = computed(() => sectionsIn('side'))
   z-index: 10;
   top: 0;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
   gap: 2px;
   margin: var(--space-3) calc(var(--space-4) * -1) 0;
   padding: var(--space-2);
@@ -93,6 +94,10 @@ const sideSections = computed(() => sectionsIn('side'))
     border: 1px solid var(--color-line);
     border-radius: var(--radius);
   }
+}
+
+.page__columns--single {
+  grid-template-columns: minmax(0, 720px);
 }
 
 .folds {

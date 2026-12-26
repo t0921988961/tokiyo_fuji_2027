@@ -89,12 +89,12 @@ export interface DaySummary {
   label: string
   weekday: string
   title: string
-  mustKnow: string[]
 }
 
 export interface DayPlan {
   day: number
   hotel?: { place: PlaceId; note: string }
+  /** 當天要注意的事，每日頁和總覽都會顯示 */
   alerts: string[]
   stops: Stop[]
   notes: { title: string; text: string }[]

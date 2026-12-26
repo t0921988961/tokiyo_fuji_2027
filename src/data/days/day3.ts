@@ -4,7 +4,11 @@ import { dinnerNearMegu } from './shared'
 export const day3: DayPlan = {
   day: 3,
   hotel: { place: 'meguFuji', note: '16:00 後入住，住 2 晚。沒有附晚餐' },
-  alerts: ['11:40 前離開本町通，中午去步成容易塞車', '西湖兩個景點 15:00 前到比較保險'],
+  alerts: [
+    '09:00 退房出發',
+    '11:40 前離開本町通，中午去步成容易塞車',
+    '西湖兩個景點 15:00 前到比較保險',
+  ],
   stops: [
     {
       id: 'depart',
@@ -247,6 +251,11 @@ export const day3: DayPlan = {
         {
           type: 'items',
           items: [
+            {
+              place: 'kikyouya',
+              title: '桔梗信玄餅（桔梗屋 富士吉田店）',
+              note: '山梨的代表伴手禮，麻糬沾黃豆粉和黑糖蜜。16:45 入住後去買，從民宿走路 11 分鐘、開車 4 分鐘。每天 9:00－18:00，可刷卡。常溫約放 12 天，以盒上日期為準。黑糖蜜是液體，回程放託運',
+            },
             { place: 'ovoStore', note: '本町通上，賣富士吉田圖案的衣服和小物' },
             { place: 'kinuya', note: '本町通旁，賣當地織品和雜貨' },
             { place: 'mizuhodo', note: '本町通的和菓子店，糰子現點現烤' },

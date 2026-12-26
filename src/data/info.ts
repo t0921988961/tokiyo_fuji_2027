@@ -2,10 +2,12 @@ import type { Section } from '@/types/trip'
 
 /** 實用資訊的分類，id 會出現在網址 */
 export const infoGroups = [
-  { id: 'stay', label: '航班住宿' },
-  { id: 'prep', label: '出發準備' },
-  { id: 'road', label: '天氣路況' },
-  { id: 'return', label: '退稅回國' },
+  { id: 'stay', label: '機酒' },
+  { id: 'prep', label: '準備' },
+  { id: 'cash', label: '現金' },
+  { id: 'weather', label: '天氣' },
+  { id: 'road', label: '路況' },
+  { id: 'return', label: '回國' },
 ] as const
 
 export type InfoGroupId = (typeof infoGroups)[number]['id']
@@ -62,8 +64,77 @@ export const infoSections: (Section & { group: InfoGroupId })[] = [
     ],
   },
   {
+    id: 'cash-amount',
+    group: 'cash',
+    title: '要準備多少現金',
+    hint: '2 大 1 小約 7 萬日圓',
+    area: 'main',
+    blocks: [
+      {
+        type: 'text',
+        tone: 'plain',
+        heading: '2 大 1 小準備 7 萬日圓',
+        text: '會用到的約 37,100，其他約 31,700 當預備金。水果、小吃、交通是估的。沒有算住宿、伴手禮，也沒有算幫別人先付的錢。',
+      },
+      {
+        type: 'items',
+        heading: '每天會用到（日圓）',
+        items: [
+          { title: '2/27（六）', meta: '4,000', note: '水果攤 3,000、來回巴士 1,000' },
+          {
+            title: '2/28（日）',
+            meta: '11,000',
+            note: '巴士一日券 3,000、午餐ほうとう不動 4,000（只收現金）、Lake Bake 2,500、點心 1,500',
+          },
+          {
+            title: '3/01（一）',
+            meta: '6,800',
+            note: '溫泉稅 600、本町茶茶 2,000、神社小物 2,300、根場 1,000、風穴 900',
+          },
+          {
+            title: '3/02（二）',
+            meta: '11,300',
+            note: '北口本宮 1,800、新屋山神社 2,500（金運卡只收現金）、忍野八海小吃 3,000、小作午餐 4,000',
+          },
+          { title: '3/03（三）', meta: '1,000', note: '動物飼料，一份 100 起' },
+          { title: '3/04（四）', meta: '1,000', note: '迪士尼零用' },
+          { title: '3/05（五）', meta: '2,000', note: '電車票或 IC 卡加值' },
+          { title: '合計', meta: '37,100' },
+        ],
+      },
+      {
+        type: 'items',
+        heading: '預備金（日圓）',
+        hint: '不一定會用到',
+        items: [
+          { title: '計程車', meta: '15,000' },
+          { title: '晚餐突然不能刷卡', meta: '10,000' },
+          { title: '3/01 午餐步成', meta: '5,000' },
+          { title: '雨天備案', meta: '1,700' },
+          {
+            title: '合計',
+            meta: '31,700',
+            note: '包車超時一小時 5,000，怎麼付還沒確認，先留在這裡',
+          },
+        ],
+      },
+      {
+        type: 'steps',
+        heading: '怎麼帶',
+        items: [
+          { title: '分兩次換', text: '出國前換 5 萬，另外 2 萬到羽田再領' },
+          {
+            title: '多帶小鈔和零錢',
+            text: '1,000 日圓鈔票，加上 100、500 硬幣，付神社、巴士和動物飼料',
+          },
+          { title: '3/03 前先領好', text: '動物園裡沒有 ATM' },
+        ],
+      },
+    ],
+  },
+  {
     id: 'cash',
-    group: 'prep',
+    group: 'cash',
     title: '哪些地方要用現金',
     hint: '動物園裡沒有 ATM，3/03 前先領好',
     area: 'side',
@@ -97,7 +168,7 @@ export const infoSections: (Section & { group: InfoGroupId })[] = [
       {
         type: 'items',
         items: [
-          { title: '日幣現金', note: '2/28 午餐「ほうとう不動」只收現金' },
+          { title: '日幣現金', note: '2 大 1 小約 7 萬日圓，明細看「現金」' },
           { title: '保暖衣物', note: '3/04 迪士尼晚上偏冷，帶發熱衣和羽絨外套' },
           { title: '雨衣', note: '3/03 動物園巴士上不能撐傘，近兩年這天都下大雨' },
           { title: '能捲過膝蓋的褲子', note: '3/05 teamLab 要赤腳走水' },
@@ -158,7 +229,7 @@ export const infoSections: (Section & { group: InfoGroupId })[] = [
     group: 'prep',
     title: '出發前先量小孩',
     hint: '身高、褲襠到腳底的長度',
-    area: 'main',
+    area: 'side',
     blocks: [
       {
         type: 'items',
@@ -171,7 +242,7 @@ export const infoSections: (Section & { group: InfoGroupId })[] = [
   },
   {
     id: 'times',
-    group: 'road',
+    group: 'prep',
     title: '容易記錯的時間',
     area: 'side',
     blocks: [
