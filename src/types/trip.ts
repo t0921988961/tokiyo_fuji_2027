@@ -35,23 +35,39 @@ export interface Stop {
   links?: Link[]
 }
 
-export interface PlaceNote {
-  place: PlaceId
-  note: string
+export interface Badge {
+  label: string
+  tone: 'ok' | 'care' | 'warn' | 'plain'
 }
 
-export interface Souvenir {
-  name: string
-  price: string
-  note: string
+interface ItemBase {
+  badges?: Badge[]
+  note?: string
 }
 
-export interface ShrineGuide {
-  place: string
-  tips: { title: string; text: string }[]
-  souvenirs: Souvenir[]
-  souvenirNote: string
-  kidNote?: string
+/** 清單的一列：地點會帶出名稱和地圖按鈕，其他項目要自己寫名稱 */
+export type Item = ItemBase &
+  (
+    | { place: PlaceId; title?: string; meta?: never }
+    | { place?: never; title: string; meta?: string }
+  )
+
+export type Block =
+  | { type: 'text'; heading?: string; text: string; tone?: 'warn' | 'care' | 'plain' }
+  | { type: 'items'; heading?: string; hint?: string; items: Item[] }
+  | { type: 'steps'; heading?: string; items: { title: string; text: string }[] }
+
+export interface Section {
+  id: string
+  title: string
+  /** 收起來時顯示的摘要，沒寫就列出項目名稱 */
+  hint?: string
+  /** main：放在行程下面；side：桌機放右欄 */
+  area: 'main' | 'side'
+  openOnDesktop?: boolean
+  /** 手機最上面的快速按鈕名稱 */
+  shortcut?: string
+  blocks: Block[]
 }
 
 export interface Weather {
@@ -62,6 +78,8 @@ export interface Weather {
   rain: number[]
   forecastUrl: string
   forecastFrom: string
+  /** 看這天天氣時要多知道的事 */
+  note?: string
 }
 
 export interface DaySummary {
@@ -76,16 +94,22 @@ export interface DaySummary {
 
 export interface DayPlan {
   day: number
-  hotel: PlaceNote
+  hotel?: { place: PlaceId; note: string }
   alerts: string[]
   stops: Stop[]
-  shortOnTime: string
-  driving: string
-  shrine?: ShrineGuide
-  dinnerBackup: { reason: string; places: PlaceNote[] }
-  sights: PlaceNote[]
-  shops: PlaceNote[]
-  rainy: PlaceNote[]
+  notes: { title: string; text: string }[]
+  sections: Section[]
   weather: Weather
   sources: Link[]
+}
+
+export type TrafficLevel = 'smooth' | 'slow' | 'jam'
+
+export interface TrafficLeg {
+  day: number
+  route: string
+  depart: string
+  duration: string
+  level: TrafficLevel
+  note?: string
 }

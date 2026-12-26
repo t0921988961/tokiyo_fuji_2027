@@ -2,23 +2,34 @@
 import { computed } from 'vue'
 import { useMediaQuery } from '@/composables/useMediaQuery'
 import { places } from '@/data/places'
+import { trafficLegs } from '@/data/traffic'
 import type { DayPlan, DaySummary } from '@/types/trip'
 import FoldSection from './FoldSection.vue'
 import MapButton from './MapButton.vue'
-import PlaceList from './PlaceList.vue'
-import ShrineSection from './ShrineSection.vue'
+import SectionFold from './SectionFold.vue'
 import StopCard from './StopCard.vue'
+import TrafficList from './TrafficList.vue'
 import WeatherHistory from './WeatherHistory.vue'
 
 const props = defineProps<{ summary: DaySummary; plan: DayPlan }>()
 
 const isDesktop = useMediaQuery('(min-width: 1100px)')
-const rainyYears = computed(() => props.plan.weather.rain.filter((rain) => rain >= 1).length)
-const shortcuts = [
-  { id: 'dinner-backup', label: '晚餐備案' },
-  { id: 'rainy-day', label: '雨天備案' },
+const mainSections = computed(() => props.plan.sections.filter((item) => item.area === 'main'))
+const sideSections = computed(() => props.plan.sections.filter((item) => item.area === 'side'))
+const traffic = computed(() => trafficLegs.filter((leg) => leg.day === props.plan.day))
+const trafficHint = computed(() => {
+  const jams = traffic.value.filter((leg) => leg.level === 'jam').length
+  return jams ? `${jams} 段容易塞` : '沒有特別塞的路段'
+})
+const weatherHint = computed(() => {
+  const { rain, low, high } = props.plan.weather
+  const years = rain.filter((amount) => amount >= 1).length
+  return `過去 10 年${years ? `有 ${years} 年` : '都沒'}下雨，${low} 到 ${high} 度`
+})
+const shortcuts = computed(() => [
+  ...props.plan.sections.flatMap(({ id, shortcut }) => (shortcut ? [{ id, label: shortcut }] : [])),
   { id: 'weather', label: '天氣' },
-]
+])
 
 function openSection(id: string) {
   const section = document.getElementById(id)
@@ -27,9 +38,6 @@ function openSection(id: string) {
   section.scrollIntoView()
   section.querySelector('summary')?.focus({ preventScroll: true })
 }
-
-const names = (items: { place: keyof typeof places }[]) =>
-  items.map((item) => places[item.place].name).join('、')
 </script>
 
 <template>
@@ -43,7 +51,7 @@ const names = (items: { place: keyof typeof places }[]) =>
         <ul class="hero__alerts">
           <li v-for="alert in plan.alerts" :key="alert">{{ alert }}</li>
         </ul>
-        <div class="hotel">
+        <div v-if="plan.hotel" class="hotel">
           <p>
             <span class="hotel__label">今晚住</span>
             <b>{{ places[plan.hotel.place].name }}</b>
@@ -68,43 +76,36 @@ const names = (items: { place: keyof typeof places }[]) =>
         <StopCard v-for="stop in plan.stops" :key="stop.id" :stop="stop" />
       </ol>
 
-      <div class="note">
-        <p><b>時間不夠時</b><br />{{ plan.shortOnTime }}</p>
-        <p><b>車程</b><br />{{ plan.driving }}</p>
+      <div v-if="plan.notes.length" class="note">
+        <p v-for="note in plan.notes" :key="note.title">
+          <b>{{ note.title }}</b><br />{{ note.text }}
+        </p>
+      </div>
+
+      <div v-if="mainSections.length" class="day__sections">
+        <SectionFold
+          v-for="section in mainSections"
+          :key="section.id"
+          :section="section"
+          :open="section.openOnDesktop && isDesktop"
+        />
       </div>
     </div>
 
-    <aside class="day__side" aria-label="備案與補充">
-      <FoldSection
-        id="dinner-backup"
-        title="晚餐備案"
-        :hint="names(plan.dinnerBackup.places)"
-        :open="isDesktop"
-      >
-        <p class="reason">{{ plan.dinnerBackup.reason }}</p>
-        <PlaceList :items="plan.dinnerBackup.places" />
-      </FoldSection>
-      <FoldSection id="rainy-day" title="雨天備案" :hint="names(plan.rainy)">
-        <PlaceList :items="plan.rainy" />
-      </FoldSection>
-      <FoldSection
-        id="weather"
-        title="這天的天氣"
-        :hint="`過去 10 年有 ${rainyYears} 年下雨，${plan.weather.low} 到 ${plan.weather.high} 度`"
-        :open="isDesktop"
-      >
+    <aside class="day__sections" aria-label="備案與補充">
+      <SectionFold
+        v-for="section in sideSections"
+        :key="section.id"
+        :section="section"
+        :open="section.openOnDesktop && isDesktop"
+      />
+      <FoldSection id="weather" title="這天的天氣" :hint="weatherHint" :open="isDesktop">
         <WeatherHistory :weather="plan.weather" />
       </FoldSection>
-      <FoldSection v-if="plan.shrine" title="神社怎麼買" hint="參拜順序、神玉、御朱印、價格">
-        <ShrineSection :guide="plan.shrine" />
+      <FoldSection v-if="traffic.length" title="路上塞不塞" :hint="trafficHint">
+        <TrafficList :legs="traffic" />
       </FoldSection>
-      <FoldSection title="附近還有什麼" :hint="names(plan.sights)">
-        <PlaceList :items="plan.sights" />
-      </FoldSection>
-      <FoldSection title="推薦買" :hint="names(plan.shops)">
-        <PlaceList :items="plan.shops" />
-      </FoldSection>
-      <FoldSection title="資料來源" hint="查於 2026/12/25">
+      <FoldSection title="資料來源" hint="查於 2026/12/25－26">
         <ul class="sources">
           <li v-for="source in plan.sources" :key="source.url">
             <a :href="source.url" target="_blank" rel="noopener noreferrer">{{ source.label }}</a>
@@ -172,7 +173,7 @@ const names = (items: { place: keyof typeof places }[]) =>
 
 .shortcuts {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
   gap: var(--space-2);
   margin-top: var(--space-3);
 }
@@ -202,15 +203,15 @@ const names = (items: { place: keyof typeof places }[]) =>
   background: var(--color-care-bg);
 }
 
-.day__side {
+.day__sections {
   display: grid;
   align-content: start;
   gap: var(--space-3);
   min-width: 0;
 }
 
-.reason {
-  margin-bottom: var(--space-3);
+.day__main .day__sections {
+  margin-top: var(--space-5);
 }
 
 .sources {

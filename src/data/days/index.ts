@@ -1,5 +1,8 @@
 import type { DayPlan, DaySummary } from '@/types/trip'
+import { day1 } from './day1'
+import { day2 } from './day2'
 import { day3 } from './day3'
+import { day4 } from './day4'
 
 export const daySummaries: DaySummary[] = [
   {
@@ -68,4 +71,4 @@ export const daySummaries: DaySummary[] = [
   },
 ]
 
-export const dayPlans: Partial<Record<number, DayPlan>> = { 3: day3 }
+export const dayPlans: Partial<Record<number, DayPlan>> = { 1: day1, 2: day2, 3: day3, 4: day4 }

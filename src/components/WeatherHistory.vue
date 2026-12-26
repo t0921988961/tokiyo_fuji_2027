@@ -26,6 +26,7 @@ const level = (rain: number) => (rain >= HEAVY ? 'heavy' : rain >= RAINY ? 'ligh
       <b>{{ rain }}</b>
     </li>
   </ul>
+  <p v-if="weather.note" class="extra">{{ weather.note }}</p>
   <a class="forecast" :href="weather.forecastUrl" target="_blank" rel="noopener noreferrer"
     >看一週預報（{{ weather.forecastFrom }} 起才有這天）</a
   >
@@ -60,6 +61,10 @@ const level = (rain: number) => (rain >= HEAVY ? 'heavy' : rain >= RAINY ? 'ligh
 .years__cell--heavy {
   background: var(--rain-heavy);
   color: #fff;
+}
+
+.extra {
+  margin-top: var(--space-3);
 }
 
 .forecast {
