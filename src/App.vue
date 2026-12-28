@@ -15,7 +15,9 @@ const { newVersion, update } = useSiteUpdate()
   </header>
   <main class="main">
     <RouterView />
-    <footer class="footer">網站更新於 {{ buildTime.slice(0, 16) }}（台灣時間）</footer>
+    <footer class="footer">
+      網站更新於 {{ buildTime.slice(0, 16) }}（台灣時間）・部署流程測試 2026-12-28
+    </footer>
   </main>
   <div class="update" role="status">
     <button v-if="newVersion" type="button" class="update__button" @click="update">
